@@ -45,6 +45,17 @@ dialog:has(.feedback){width:min(548px,95vw)}
 #empty .curious{background-position:50% 0}
 #empty h2{max-width:29em;margin-inline:auto;text-wrap:balance;padding-inline:6px}
 @media(max-height:550px){#empty .welcome{width:72px;margin-bottom:4px}#empty h2{font-size:17px;margin:4px auto}}
+
+dialog:has(.aboutErnstl){width:min(545px,95vw);padding:20px}
+.aboutErnstl{line-height:1.48;overflow-wrap:anywhere}
+.aboutErnstl .coach{margin-bottom:13px}
+.aboutErnstl .face{width:88px}
+.aboutErnstl details{border-top:1px solid #dce5ef}
+.aboutErnstl summary{padding:10px 0;cursor:pointer;font-weight:600;color:#193e73}
+.aboutErnstl p{margin:0 0 10px;color:#374f6d}
+.aboutErnstl a{color:#174fb5;text-decoration:underline}
+.aboutErnstl .release{display:block;color:#426184;font-size:13px}
+@media(max-width:420px){.aboutErnstl .face{width:64px}dialog:has(.aboutErnstl){padding:14px}#actions{gap:3px}}
 </style>
 <body><header><div class="brand"><span id="ernstlLogo" class="face" aria-hidden="true"></span><span>ERnstl</span></div><i class="sep optional"></i><span class="subtitle optional">ER-Modelle erstellen und prüfen (SIM)</span><div class="grow"></div><div id="actions" class="row"></div></header>
 <main><aside id="tools"><h2>Werkzeuge</h2><h3>Elemente</h3><div id="palette" class="stack"></div><hr><div class="desc stack"><h3>Kardinalitäten</h3><div class="legend"><b>1 : 1</b> Eins zu eins</div><div class="legend"><b>1 : n</b> Eins zu viele</div><div class="legend"><b>n : m</b> Viele zu viele</div></div><div class="grow"></div><div class="stack sidefoot" id="extras"></div></aside>
@@ -62,12 +73,12 @@ mascot.onload=()=>{
  const favicon=document.createElement('link');favicon.rel='icon';favicon.href=icon.toDataURL();document.head.append(favicon);
 };
 mascot.src=getComputedStyle($('ernstlLogo')).backgroundImage.slice(5,-2);
-const paths={arrange:'M8 3h8v5H8zM2 16h8v5H2zM14 16h8v5h-8zM12 8v4M6 16v-4h12v4',new:'M12 5v14M5 12h14',open:'M2 19V5h7l3 3h9v3M2 19h17l3-8H6z',save:'M4 3h12l5 5v13H3V3z M8 3v6h8V3M7 21v-8h10v8',export:'M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6',edit:'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4',select:'M5 3l15 10-7 1-4 7z',hand:'M6 13V6a1.5 1.5 0 0 1 3 0v5-8a1.5 1.5 0 0 1 3 0v8-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v9q0 7-6 7H9q-2 0-7-10q0-3 4 1z',undo:'M9 5 3 11l6 6M4 11h10q7 0 7 8',redo:'M15 5l6 6-6 6m5-6H10q-7 0-7 8',copy:'M8 8h13v13H8zM15 5V3H3v12h2',del:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',fit:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',minus:'M5 12h14',check:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7',link:'M4 17h4v4H4zM16 3h4v4h-4zM8 17l8-10',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17v.2',key:'M12 10a5 5 0 1 0 2 3l7-7V3h-4zM7 16h.1',demo:'M3 3h7v5H3zM14 16h7v5h-7zM6 8v10h8M10 5h8v11',sheet:'M5 3h10l4 4v14H5zM9 12h6M9 16h6M14 3v5h5',panel:'M3 4h18v16H3zM14 4v16',close:'M5 5l14 14M19 5 5 19',eye:'M2 12Q12 -3 22 12Q12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',warning:'M12 3 2 21h20zM12 9v5m0 3v.2',align:'M2 12h20M5 6h5v12H5zM14 8h5v8h-5z'};
+const paths={info:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 7v.5M11 11h1v6m-1.5 0h3',arrange:'M8 3h8v5H8zM2 16h8v5H2zM14 16h8v5h-8zM12 8v4M6 16v-4h12v4',new:'M12 5v14M5 12h14',open:'M2 19V5h7l3 3h9v3M2 19h17l3-8H6z',save:'M4 3h12l5 5v13H3V3z M8 3v6h8V3M7 21v-8h10v8',export:'M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6',edit:'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4',select:'M5 3l15 10-7 1-4 7z',hand:'M6 13V6a1.5 1.5 0 0 1 3 0v5-8a1.5 1.5 0 0 1 3 0v8-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v9q0 7-6 7H9q-2 0-7-10q0-3 4 1z',undo:'M9 5 3 11l6 6M4 11h10q7 0 7 8',redo:'M15 5l6 6-6 6m5-6H10q-7 0-7 8',copy:'M8 8h13v13H8zM15 5V3H3v12h2',del:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',fit:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',minus:'M5 12h14',check:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7',link:'M4 17h4v4H4zM16 3h4v4h-4zM8 17l8-10',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17v.2',key:'M12 10a5 5 0 1 0 2 3l7-7V3h-4zM7 16h.1',demo:'M3 3h7v5H3zM14 16h7v5h-7zM6 8v10h8M10 5h8v11',sheet:'M5 3h10l4 4v14H5zM9 12h6M9 16h6M14 3v5h5',panel:'M3 4h18v16H3zM14 4v16',close:'M5 5l14 14M19 5 5 19',eye:'M2 12Q12 -3 22 12Q12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',warning:'M12 3 2 21h20zM12 9v5m0 3v.2',align:'M2 12h20M5 6h5v12H5zM14 8h5v8h-5z'};
 const shapes={E:'<rect x="2" y="5" width="20" height="14" fill="#e1edff" stroke="#2864db"/>',R:'<path d="M1 12 12 4 23 12 12 20z" fill="#d5f6ef" stroke="#098375"/>',A:'<ellipse cx="12" cy="12" rx="10.5" ry="6.8" fill="#f3f6fc" stroke="#596f90"/>',K:'<ellipse cx="12" cy="12" rx="10.5" ry="6.8" fill="#fff3d4" stroke="#b37a12"/><path d="M7 14h10" stroke="#a76b0a"/>',link:'<path d="M5 18 19 6" stroke="#7257c3"/><g stroke="#7257c3" fill="#eee9ff"><circle cx="5" cy="18" r="3"/><circle cx="19" cy="6" r="3"/></g>'};
 const icon=k=>'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(shapes[k]?1.45:1.75)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(shapes[k]||'<path d="'+paths[k]+'"/>')+'</svg>';
 const btn=(a,k,title,label='',cl='')=>'<button type="button" class="'+cl+'" data-do="'+a+'" title="'+esc(title)+'" aria-label="'+esc(title)+'">'+(k?icon(k):'')+label+'</button>', sep='<i class="sep"></i>';
 const types={E:'Entitätstyp',R:'Beziehung',A:'Attribut',K:'Primärschlüssel',link:'Verbinden'},cards=['1:1','1:n','n:1','n:m'];
-$('actions').innerHTML=['new','open','save','export'].map((k,i)=>btn(k,k,['Neu','Öffnen','Speichern','Exportieren'][i],'<span class="hide">'+['Neu','Öffnen','Speichern','Exportieren'][i]+'</span>',i==3?'primary':'')).join('');
+$('actions').innerHTML=['new','open','save','export'].map((k,i)=>btn(k,k,['Neu','Öffnen','Speichern','Exportieren'][i],'<span class="hide">'+['Neu','Öffnen','Speichern','Exportieren'][i]+'</span>',i==3?'primary':'')).join('')+btn('info','info','Info zu ERnstl','<span class="hide">Info</span>');
 $('palette').innerHTML=Object.keys(types).map((k,i)=>'<button class="tool" data-do="'+k+'" title="'+types[k]+'" draggable="'+(k!='link')+'">'+icon(k)+'<span>'+types[k]+'</span><kbd>'+['E','B','A','P','V'][i]+'</kbd></button>').join('');
 $('bar').innerHTML=btn('select','select','Auswählen (Esc)')+btn('hand','hand','Verschieben (Leertaste)')+sep+btn('undo','undo','Rückgängig (Strg+Z)')+btn('redo','redo','Wiederholen (Strg+Y)')+sep+btn('copy','copy','Duplizieren (Strg+D)')+btn('del','del','Entfernen (Entf)')+sep+btn('grid','grid','Raster und Einrasten')+btn('panel','panel','Eigenschaften','','compact');
 $('extras').innerHTML=btn('arrange','arrange','Automatisch anordnen','<span>Automatisch anordnen</span>','arrange')+[['demo','Beispiel laden'],['sheet','Arbeitsblatt'],['help','Hilfe & Kürzel']].map(([k,t])=>btn(k,k,t,'<span>'+t+'</span>','flat')).join('');
@@ -657,6 +668,19 @@ function handle(a){
  case 'del':del(sel);break;
  case 'makeR':case 'A':case 'K':case 'R':case 'E':chooseTool(k==='makeR'?'R':k);break;
  case 'check':showCheck();break;
+ case 'info':modal('Über ERnstl',`
+ <div class="aboutErnstl">
+ <div class="coach"><span class="face wink" aria-hidden="true"></span><div><strong>ER-Modelle erstellen und prüfen (SIM)</strong>
+ <span class="release">Version 1.1 · Dezember 2026</span>
+ Entwickelt mit Unterstützung von ChatGPT.</div></div>
+ <p>ERnstl hilft dir, Entitätstypen, Attribute und Beziehungen zu modellieren. Die Modellprüfung erkennt formale Auffälligkeiten. Ob dein Modell zur Aufgabe passt, entscheidest du.</p>
+ <details open><summary>Speichern und Datenschutz</summary>
+ <p>Deine Modelle bleiben im Browser. ERnstl lädt sie nicht auf einen Server hoch. Wenn der Browser es erlaubt, sichert er den letzten Bearbeitungsstand lokal und merkt sich die Begrüßung für diesen Tab.</p>
+ <p>Am Schul-PC kann die nächste Person im selben Browserprofil den letzten Stand eventuell wieder öffnen. Verwende erfundene Daten und sichere deine Arbeit über <b>Speichern</b> als <b>.erm</b>-Datei.</p>
+ <p>Beim Aufruf über GitHub Pages speichert GitHub die IP-Adresse für Sicherheitszwecke. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener noreferrer">Hinweise von GitHub</a></p></details>
+ <details><summary>Projekt und Kontakt</summary><p>Projektkonto auf GitHub · <a href="https://github.com/simmerl-tools" target="_blank" rel="noopener noreferrer">simmerl-tools</a></p><p><a href="https://github.com/simmerl-tools/ernstl" target="_blank" rel="noopener noreferrer">Quellcode und Projektseite</a></p></details>
+ <details><summary>Nutzung und Lizenz</summary><p>Du kannst ERnstl ohne Anmeldung im Browser verwenden. Für den Quellcode ist bisher keine gesonderte Lizenz angegeben.</p></details>
+ </div>`);break;
  case 'help':modal('Hilfe & Tastenkürzel','<p><b>E</b> Entitätstyp · <b>B</b> Beziehung · <b>A</b> Attribut · <b>P</b> Primärschlüssel</p><p>„Entitätstyp“ wählen und auf freie Stellen klicken. Esc beendet das Werkzeug. „Beziehung“ wählen, zwei Rechtecke anklicken und beide Fragen beantworten. Für eine rekursive Beziehung zweimal dasselbe Rechteck wählen und die Rollen benennen. Ein Klick auf „Attribut“ ordnet es dem markierten Rechteck oder der Raute zu. Doppelklick zum Umbenennen.</p><p><b>V</b> Verbinden. Wähle nacheinander zwei Elemente. Bei zwei Rechtecken entsteht eine Raute. Klicke eine Kardinalität an, um sie zu ändern. Eine Linie anklicken, um sie zu trennen.</p><p><b>Umschalt + Klick</b> oder Rahmen ziehen für Mehrfachauswahl. <b>Leertaste + Ziehen</b> verschiebt die Ansicht. <b>L</b> ordnet das Modell automatisch an. Mausrad zoomt, <b>F</b> passt ein. <b>Esc</b> beendet das Werkzeug.</p><p><b>Strg+Z / Y</b> Rückgängig / Wiederholen<br><b>Strg+D</b> Duplizieren · <b>Entf</b> Löschen<br><b>Strg+S</b> als .erm-Datei sichern</p><small>Die lokale Arbeitskopie ist browserabhängig. Sichere Projekte zusätzlich über „Speichern“. Beim Löschen eines Rechtecks oder einer Raute werden zugehörige Attribute mit entfernt.</small>');break;
  }
 }
