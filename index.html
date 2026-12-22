@@ -349,6 +349,30 @@ header .brand{gap:2px}
 #tipsOption{display:flex;flex-direction:row;align-items:center;gap:10px;font-size:14px;cursor:pointer}
 #tipsOption input{flex:none;width:18px;height:18px;accent-color:#245fe5}
 
+#check.hasErrors {color:#992434;background:#fff0f2;border-color:#eeb7bd}
+#check.clean {color:#08634b;background:#e6f8ef;border-color:#afe3cf}
+.feedback.errors {background:#fff0f1;color:#862333}
+.feedback.advice {background:#fff6e2;color:#714200}
+.reviewList {display:grid;gap:14px;max-height:43dvh;overflow:auto;padding:3px 6px 4px 3px}
+.reviewList section {display:grid;gap:7px;min-width:0}
+.reviewList h3 {font-size:15px;margin:0}
+.reviewList .errors h3 {color:#a32236}
+.reviewList .advice h3 {color:#895100}
+.reviewList .finding {display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;line-height:1.35;overflow-wrap:anywhere;white-space:normal;min-width:0;height:auto;font-weight:400;border-left:4px solid #d5982b;padding:10px 12px}
+.reviewList .errors .finding {border-left-color:#c84255}
+.finding b,.finding span,.finding small {max-width:100%}
+#termTip {position:fixed;z-index:4900;width:min(302px,94vw);max-height:94dvh;padding:14px 16px;border-radius:12px;background:#fff;color:#152e50;box-shadow:0 6px 24px #172e5530;border:1px solid #c6d9fc;pointer-events:none}
+#termTip,.glossary {font-size:14px;line-height:1.45}
+#termTip b,.glossary b {color:#194caf}
+#termTip p,.glossary p {margin:4px 0 7px}
+#termTip small,.glossary small {font-size:13px;color:#425875}
+.glossary section {padding:10px 0;border-bottom:1px solid #d6e0ef}
+.glossary summary {cursor:pointer;font-weight:650;color:#174ba9}
+#termsOption {display:flex;flex-direction:row;align-items:center;gap:10px;font-size:14px;cursor:pointer}
+#termsOption input {flex:none;width:18px;height:18px;accent-color:#245fe5}
+@media(max-height:600px){dialog:has(.reviewList) .feedback .face{width:72px}}
+
+
 .brand {cursor:pointer;border-radius:8px}
 .brand:focus-visible {outline:3px solid #ffda26;outline-offset:4px}
 #dance {width:min(440px,94vw);padding:18px;text-align:center;overflow:auto;max-height:94dvh}
@@ -372,12 +396,12 @@ header .brand{gap:2px}
 <script>(() => {
 'use strict';
 // data.js
-const config = {"version":"1.3.2","release":"Dezember 2026","poses":["wink","teach","happy","think","curious","wink","happy","teach","think","curious","happy","wink","teach","curious","think","happy","teach","wink","curious","think"]};
+const config = {"version":"1.4","release":"Dezember 2026","poses":["wink","teach","happy","think","curious","wink","happy","teach","think","curious","happy","wink","teach","curious","think","happy","teach","wink","curious","think"]};
 const schule = {"version":1,"name":"Schule","nodes":[{"id":"kl","t":"E","name":"Klasse","x":360,"y":240},{"id":"kl0","t":"A","name":"KlassenID","x":236,"y":72,"owner":"kl","pk":true},{"id":"kl1","t":"A","name":"Bezeichnung","x":484,"y":72,"owner":"kl","pk":false},{"id":"le","t":"E","name":"Lehrer","x":1020,"y":240},{"id":"le0","t":"A","name":"LehrerID","x":735,"y":72,"owner":"le","pk":true},{"id":"le1","t":"A","name":"Vorname","x":925,"y":72,"owner":"le","pk":false},{"id":"le2","t":"A","name":"Nachname","x":1115,"y":72,"owner":"le","pk":false},{"id":"le3","t":"A","name":"Kürzel","x":1305,"y":72,"owner":"le","pk":false},{"id":"sc","t":"E","name":"Schüler","x":360,"y":650},{"id":"sc0","t":"A","name":"SchülerID","x":94,"y":818,"owner":"sc","pk":true},{"id":"sc1","t":"A","name":"Vorname","x":253,"y":818,"owner":"sc","pk":false},{"id":"sc2","t":"A","name":"Nachname","x":418,"y":818,"owner":"sc","pk":false},{"id":"sc3","t":"A","name":"Geburtsdatum","x":613,"y":818,"owner":"sc","pk":false},{"id":"no","t":"E","name":"Note","x":1020,"y":650},{"id":"no0","t":"A","name":"NoteID","x":817,"y":818,"owner":"no","pk":true},{"id":"no1","t":"A","name":"Datum","x":956,"y":818,"owner":"no","pk":false},{"id":"no2","t":"A","name":"Notenwert","x":1109,"y":818,"owner":"no","pk":false},{"id":"no3","t":"A","name":"Art","x":1247,"y":818,"owner":"no","pk":false},{"id":"fa","t":"E","name":"Fach","x":1550,"y":650},{"id":"fa0","t":"A","name":"FachID","x":1392,"y":818,"owner":"fa","pk":true},{"id":"fa1","t":"A","name":"Bezeichnung","x":1556,"y":818,"owner":"fa","pk":false},{"id":"fa2","t":"A","name":"Kürzel","x":1719,"y":818,"owner":"fa","pk":false},{"id":"leitung","t":"R","name":"leitet","x":690,"y":240,"ends":["le","kl"],"card":"1:n"},{"id":"klasse","t":"R","name":"hat","x":360,"y":445,"ends":["kl","sc"],"card":"1:n"},{"id":"unterricht","t":"R","name":"unterrichtet","x":1550,"y":240,"ends":["le","fa"],"card":"n:m"},{"id":"vergabe","t":"R","name":"vergibt","x":1020,"y":445,"ends":["le","no"],"card":"1:n"},{"id":"erhalt","t":"R","name":"erhält","x":690,"y":650,"ends":["sc","no"],"card":"1:n"},{"id":"fach","t":"R","name":"gehört zu","x":1285,"y":650,"ends":["no","fa"],"card":"n:1"}]};
 const unternehmen = {"version":1,"name":"Unternehmen","nodes":[{"id":"m","name":"Mitarbeiter","x":430,"y":330,"t":"E"},{"id":"a","name":"Abteilung","x":1090,"y":330,"t":"E"},{"id":"p","name":"Projekt","x":760,"y":685,"t":"E"},{"id":"w","name":"arbeitet in","x":760,"y":330,"card":"n:1","ends":["m","a"],"t":"R"},{"id":"l","name":"leitet","x":760,"y":155,"card":"1:1","ends":["m","a"],"t":"R"},{"id":"b","name":"betreut","x":1010,"y":550,"card":"1:n","ends":["a","p"],"t":"R"},{"id":"j","name":"bearbeitet","x":350,"y":560,"card":"n:m","ends":["m","p"],"t":"R"},{"id":"v","name":"führt","x":60,"y":330,"card":"1:n","ends":["m","m"],"t":"R","roles":["Führungskraft","Teammitglied"]},{"id":"a0","t":"A","owner":"m","name":"PersNr","x":415,"y":135,"pk":true},{"id":"a1","t":"A","owner":"m","name":"Name","x":560,"y":135,"pk":false},{"id":"a2","t":"A","owner":"a","name":"AbtNr","x":1060,"y":125,"pk":true},{"id":"a3","t":"A","owner":"a","name":"Name","x":1230,"y":125,"pk":false},{"id":"a4","t":"A","owner":"p","name":"ProjektNr","x":655,"y":820,"pk":true},{"id":"a5","t":"A","owner":"p","name":"Name","x":860,"y":820,"pk":false},{"id":"a6","t":"A","owner":"l","name":"Seit","x":760,"y":35,"pk":false},{"id":"a7","t":"A","owner":"j","name":"Stunden","x":140,"y":660,"pk":false}]};
 const wiesautrade = {"version":1,"name":"WiesauTrade GmbH","nodes":[{"id":"l","t":"E","name":"Lieferant","x":280,"y":140},{"id":"s","t":"E","name":"Lieferschein","x":880,"y":140},{"id":"a","t":"E","name":"Artikel","x":880,"y":500},{"id":"z","t":"E","name":"Zertifikat","x":480,"y":585},{"id":"t","t":"E","name":"Status","x":125,"y":455},{"id":"r","t":"R","name":"liefert","x":575,"y":140,"ends":["l","s"],"card":"1:n"},{"id":"h","t":"R","name":"hat","x":125,"y":300,"ends":["l","t"],"card":"n:1"},{"id":"b","t":"R","name":"besitzt","x":480,"y":365,"ends":["l","z"],"card":"n:m"},{"id":"i","t":"R","name":"enthält","x":880,"y":325,"ends":["s","a"],"card":"n:m"},{"id":"a0","t":"A","name":"LieferantID","x":130,"y":35,"owner":"l","pk":true},{"id":"a1","t":"A","name":"Firma","x":365,"y":35,"owner":"l","pk":false},{"id":"a2","t":"A","name":"LieferscheinID","x":790,"y":35,"owner":"s","pk":true},{"id":"a3","t":"A","name":"Sterne","x":1025,"y":35,"owner":"s","pk":false},{"id":"a4","t":"A","name":"gültigVon","x":645,"y":280,"owner":"b","pk":false},{"id":"a5","t":"A","name":"gültigBis","x":645,"y":445,"owner":"b","pk":false},{"id":"a6","t":"A","name":"Menge","x":1060,"y":250,"owner":"i","pk":false},{"id":"a7","t":"A","name":"Sterne","x":1060,"y":400,"owner":"i","pk":false},{"id":"a8","t":"A","name":"ArtikelID","x":805,"y":605,"owner":"a","pk":true},{"id":"a9","t":"A","name":"Bezeichnung","x":1030,"y":605,"owner":"a","pk":false},{"id":"a10","t":"A","name":"StatusID","x":35,"y":580,"owner":"t","pk":true},{"id":"a11","t":"A","name":"Bezeichnung","x":215,"y":580,"owner":"t","pk":false},{"id":"a12","t":"A","name":"ZertifikatID","x":330,"y":710,"owner":"z","pk":true},{"id":"a13","t":"A","name":"Bezeichnung","x":540,"y":710,"owner":"z","pk":false},{"id":"a14","t":"A","name":"Beschreibung","x":755,"y":710,"owner":"z","pk":false}]};
-const de = {"greet":["Hallo! Wer ist heute mit wem verbandelt?","Willkommen! Ein Rechteck macht den Anfang.","Der Hut sitzt, die Brille auch. Los geht’s!","Hallo! Wo habe ich bloß meinen Schlüssel gelassen?","So viel Platz! Wer zieht hier ein?","Willkommen! Heute darf angebandelt werden.","Hallo! Schön, dass wir beide zusammenkommen!","Ein Rechteck zum Aufwärmen?","Hat eine Brezel eigentlich eine Beziehung zu sich selbst?","Wer kommt denn da? Herzlich willkommen!","Hallo! Heute bringen wir Ordnung ins Durcheinander.","Für Beziehungen bin ich zuständig. Was hast du vor?","Den Schlüssel habe ich schon mitgebracht!","Hallo! Heute gibt’s Rauten statt Knödel.","Ist „Schnurrbart“ eigentlich ein Attribut von mir?","Los geht’s, bevor die Brotzeit ruft!","Ein Rechteck für mich und eine Raute für uns beide?","Bei mir darfst du Beziehungen auch wieder löschen.","Eine leere Wiese! Was bauen wir hier?","Ein Hut pro Kopf oder gleich mehrere?"],"check-empty":["Allein bin ich noch keine Beziehung!","Wo haben sich die Entitäten versteckt?","So viel Platz! Hier passt ganz Wiesau hinein.","Ich sehe nur Punkte. Wo steckt dein Modell?","Eine leere Wiese! Setzen wir das erste Rechteck."],"check-happy":["Klasse! Dafür gibt’s zwei Daumen hoch.","Perfekt! Mein Schnurrbart wackelt vor Freude.","Das sieht richtig gut aus!","Hut ab! Und das sage ich mit Gamsbart.","Ich finde einfach nichts zum Meckern!","So sauber, dass sich mein Bart darin spiegelt!","Ich ziehe meinen Hut. Den Schlüssel behalte ich!","Meine Prüfliste ist leer. Zeit für eine Brezel!"],"check-thinking":["Eine Kleinigkeit ist mir aufgefallen.","Schauen wir noch einmal genauer hin.","Da zwickt noch eine Kleinigkeit.","Fast! Eines ist mir noch ins Auge gesprungen.","Eine Stelle nehmen wir noch unter die Lupe."],"check-puzzled":["Da kratzt sich sogar ERnstl am Kopf!","Eins nach dem anderen. Das wird schon!","Heute ist was los in der Beziehungsberatung!","Ich kremple die Ärmel hoch. Fangen wir oben an!","Mein Gamsbart steht schon quer. Packen wir’s an!","Dafür brauche ich meine Brille. Der Reihe nach!","Keine Eile. Auch eine Brezel hat mehrere Windungen."],"check-pk":["Mein Schlüssel steckt am Hut. Und deiner?","Donnerwetter! Wer hat den Schlüssel verlegt?","Meine Taschen sind leer. Hast du den Schlüssel?","Ohne Schlüssel stehe ich vor der Tür!","Woran erkenne ich Paul unter lauter Pauls?"],"check-owner":["Dieses Attribut sucht Anschluss!","Zu wem gehörst du denn?","Dieses Attribut wartet noch auf seine Abholung.","Wer nimmt dieses Attribut bei sich auf?","Ein bisschen Anschluss wäre schön!"],"check-rel":["Wir müssen über deine Beziehung reden!","Zum Anbandeln fehlt noch jemand!","Da hängt ein Ende in der Luft!","Eine Beziehung sucht Anschluss. Ich bin zur Stelle!","Wer fehlt denn hier noch?"],"check-card":["Eins oder viele? Das ist hier die Frage!","Wie viele dürfen es sein?","Jetzt wird’s ERnstl! Wie viele passen zusammen?","Eins oder viele? Würfeln hilft hier wenig!","Wie viele dürfen es höchstens sein?"],"check-role":["Eine Person spielt zwei Rollen. Welche?","Wer ist hier wer?","Zwei Hüte, zwei Rollen. Wer trägt welchen?","Wer macht was? Wir brauchen Rollennamen!","Doppelrolle? Zeit für die Besetzung!"],"roles":["Ein Typ, zwei Rollen? Jetzt wird’s ERnstl!","Doppelrolle! Wer spielt heute wen?","Zwei Hüte auf einem Kopf. Wie heißen die Rollen?","Gleicher Typ, andere Aufgabe. Wer macht was?"],"guide-start":["Jetzt wird’s ERnstl! Fang mit genau einer Entität an.","Mein Tipp vom Stammtisch: Starte mit einer Entität.","Eine greifen wir heraus. Wie viele passen dazu?","Eine festhalten und auf die andere Seite schauen!","Wer ist hier mit wem verbandelt?"],"guide-reverse":["Kehrtwende! Jetzt schauen wir von der anderen Seite.","Jetzt andersherum! Ich drehe schon den Hut.","Halbzeit! Wir wechseln die Seiten.","Jetzt geht’s zurück. Findest du den Heimweg?","Einmal umdrehen, bitte! Die Gegenseite ist dran."],"guide-roleStart":["Zwei Rollen, eine nach der anderen!","Erst den einen Hut aufsetzen. Der zweite kommt gleich!","Ein Typ, zwei Rollen. Bleib erst bei der ersten!"],"guide-roleReverse":["Rollentausch! Jetzt kommt der andere Hut.","Und jetzt spielst du die andere Rolle!","Hut wechseln! Wie sieht es andersherum aus?"],"guide-1:1":["Höchstens eins auf jeder Seite. Wie romantisch!","Höchstens eins auf jeder Seite. Ein Zweiertisch reicht!","Beidseits höchstens eins. Da komme ich beim Zählen mit!","Höchstens eins pro Seite. Das bleibt übersichtlich!"],"guide-1:n":["Links höchstens eins, rechts darf es mehr sein!","Rechts ist Platz für viele. Ich hole noch eine Bank!","Rechts dürfen es mehrere sein. Rückt zusammen!","Links höchstens eins. Rechts passt eine Blaskapelle hin!"],"guide-n:1":["Rechts höchstens eins. Links ist Platz für eine ganze Schar!","Links dürfen es viele sein. Ich stelle schon Stühle auf!","Links kann es eng werden, rechts bleibt es bei höchstens einem!","Links passt eine ganze Elf hin. Rechts höchstens eins!"],"guide-n:m":["Viele mit vielen! Da brauche ich einen Sitzplan.","Auf beiden Seiten Platz für viele. Das wird ein Fest!","Viele links, viele rechts. Wir brauchen ein Festzelt!","Auf beiden Seiten dürfen mehrere mitmischen!","Viele mit vielen! Meine Beziehungsberatung brummt."],"quip":{"1:1":"Höchstens eins auf jeder Seite!","1:n":"Eins zu vielen. Platz da!","n:1":"Viele zu einem. Rückt zusammen!","n:m":"Viele mit vielen! Ich brauche einen Sitzplan."},"readings":{"Klasse|hat|Schüler":["Eine Klasse kann [höchstens einen Schüler|mehrere Schüler] haben.","Ein Schüler kann [höchstens einer Klasse|mehreren Klassen] angehören."],"Lehrer|leitet|Klasse":["Ein Lehrer kann [höchstens eine Klasse|mehrere Klassen] leiten.","Eine Klasse kann von [höchstens einem Lehrer|mehreren Lehrern] geleitet werden."],"Lehrer|unterrichtet|Fach":["Ein Lehrer kann [höchstens ein Fach|mehrere Fächer] unterrichten.","Ein Fach kann von [höchstens einem Lehrer|mehreren Lehrern] unterrichtet werden."],"Schüler|erhält|Note":["Ein Schüler kann [höchstens eine Note|mehrere Noten] erhalten.","Eine Note kann [höchstens einem Schüler|mehreren Schülern] zugeordnet sein."],"Lehrer|vergibt|Note":["Ein Lehrer kann [höchstens eine Note|mehrere Noten] vergeben.","Eine Note kann von [höchstens einem Lehrer|mehreren Lehrern] vergeben werden."],"Note|gehört zu|Fach":["Eine Note kann [höchstens einem Fach|mehreren Fächern] zugeordnet sein.","Einem Fach [kann höchstens eine Note|können mehrere Noten] zugeordnet sein."],"Mitarbeiter|arbeitet in|Abteilung":["Ein Mitarbeiter kann in [höchstens einer Abteilung|mehreren Abteilungen] arbeiten.","In einer Abteilung [kann höchstens ein Mitarbeiter|können mehrere Mitarbeiter] arbeiten."],"Mitarbeiter|leitet|Abteilung":["Ein Mitarbeiter kann [höchstens eine Abteilung|mehrere Abteilungen] leiten.","Eine Abteilung kann von [höchstens einem Mitarbeiter|mehreren Mitarbeitern] geleitet werden."],"Abteilung|betreut|Projekt":["Eine Abteilung kann [höchstens ein Projekt|mehrere Projekte] betreuen.","Ein Projekt kann von [höchstens einer Abteilung|mehreren Abteilungen] betreut werden."],"Mitarbeiter|bearbeitet|Projekt":["Ein Mitarbeiter kann [höchstens ein Projekt|mehrere Projekte] bearbeiten.","Ein Projekt kann von [höchstens einem Mitarbeiter|mehreren Mitarbeitern] bearbeitet werden."],"Mitarbeiter|führt|Mitarbeiter|Führungskraft|Teammitglied":["Eine Führungskraft kann [höchstens ein Teammitglied|mehrere Teammitglieder] führen.","Ein Teammitglied kann [höchstens einer Führungskraft|mehreren Führungskräften] unterstellt sein."],"Lieferant|liefert|Lieferschein":["Ein Lieferant kann [höchstens einen Lieferschein|mehrere Lieferscheine] ausstellen.","Ein Lieferschein kann [höchstens einem Lieferanten|mehreren Lieferanten] zugeordnet sein."],"Lieferant|hat|Status":["Ein Lieferant kann [höchstens einen Status|mehrere Statuswerte] haben.","Denselben Status [kann höchstens ein Lieferant|können mehrere Lieferanten] haben."],"Lieferant|besitzt|Zertifikat":["Ein Lieferant kann [höchstens ein Zertifikat|mehrere Zertifikate] besitzen.","Ein Zertifikat kann [höchstens einem Lieferanten|mehreren Lieferanten] zugeordnet sein."],"Lieferschein|enthält|Artikel":["Ein Lieferschein kann [höchstens einen Artikel|mehrere Artikel] enthalten.","Ein Artikel kann auf [höchstens einem Lieferschein|mehreren Lieferscheinen] stehen."]},"dance":"Heute gibt’s einen JOIN auf der Tanzfläche!"};
-const opf = {"greet":["Servus! Na, wer is heut mit wem verbandelt?","Griaß di! Fang ma mit am Kastl an.","Servus! Mei Huat sitzt, die Brilln sitzt. Pack ma’s!","Griaß di! Wo hab i bloß mein Schlüssel hingetan?","Hawedere! So vui Platz – wer zieht da ein?","Servus! A bisserl Anbandeln is heut Pflicht.","Griaß di! Schön, dass ma zwoa zammkemma!","Servus! Erst a Kastl, dann schau ma weiter.","Griaß di! Is a Brezn mit sich selber verbandelt?","Mei, wer kimmt denn da? Grüß di!","Hawedere! Heut bring ma Ordnung ins Durcheinander.","Griaß di! Für Beziehungen bin i zuständig.","Servus! Den Schlüssel hab i scho dabei.","Ja servus! Wo san denn all die Entitäten hin?","Griaß di! Is „Schnauzer“ jetzt a Attribut von mir?","Servus! Auf geht’s, bevor die Brotzeit ruft!","Griaß di! Heut gibt’s Rauten statt Knödel.","Hawedere! Bei mir darfst fei Beziehungen löschen.","Servus! A leere Wiesn – bau ma wos drauf?","Griaß di! A Huat pro Kopf oder glei mehrere?"],"check-empty":["Alloa bin i aa koa Beziehung!","Ja wo san’s denn, die Entitäten?","Mei, so vui Platz! Da passt ja ganz Wiesau nei.","I seh bloß Pünktl. Wo steckt denn dei Modell?","A leere Wiesn! Setz ma den ersten Kasten her."],"check-happy":["Sauber! Do heb i glei beide Daumen.","Basst! Da wackelt bloß mei Schnauzer.","Sakrisch guad! Des schaut sauber aus.","Hut ab! Und des sag i mit Gamsbart.","Do legst di nieder! I find nix zum Granteln.","So sauber, da spiegelt si mei Schnauzer drin!","Da zieh i mein Huat. Den Schlüssel behalt i aber!","Mei Prüflistn is leer. Zeit für a Brezn!"],"check-thinking":["Hm … a Kleinigkeit hätt i no.","Schau ma uns des no amoi an.","Halt, do zwickt’s no a bisserl.","Fast! Oans is mir no ins Aug g’sprunga.","A Kleinigkeit no, dann schau ma weiter."],"check-puzzled":["Ui, do kratzt si sogar da ERnstl am Kopf!","Oans nach’m andern, dann wird des scho.","Mei, heut is wos los in da Beziehungsberatung!","I krempel scho die Ärmel auf. Fang ma oben an!","Mei Gamsbart steht scho quer. Pack ma’s an!","Da brauch i mei Brilln. Geh ma’s der Reih nach durch!","Nur koa Hektik! A Brezn is aa ned auf oamoi verdreht."],"check-pk":["I hab an Schlüssel am Kopf. Und du im Modell?","Sapperlot, wo is denn da Schlüssel?","Mei Hosentaschn is leer. Hast du den Schlüssel?","Ohne Schlüssel steh i vor da Tür!","Woran erkenn i denn den Seppl unter lauter Seppln?"],"check-owner":["Des Attribut sucht no Anschluss!","Zu wem g’hörst denn du?","Des Attribut steht da wie bestellt und ned abgholt.","Na, wer nimmt denn des Attribut bei sich auf?","A bisserl Anschluss wär fei schee!"],"check-rel":["Da müss ma über eure Beziehung reden!","Zum Anbandeln fehlt no wer!","Da hängt no a End in da Luft!","A Beziehung sucht Anschluss. I bin scho zur Stell!","Wer fehlt denn da beim Anbandeln?"],"check-card":["Oans oder viele? Des is hier die Frage!","Wie viele derfens denn sei?","Jetzt wird’s ERnstl! Wie vui passen da zamm?","Oans oder vui? Da hilft koa Würfeln!","Wie vui derfn’s höchstens sei?"],"check-role":["Oana spielt zwoa Rollen. Aber welche?","Wer is jetzt wer?","Zwoa Hüat, zwoa Rollen. Wer trägt welchen?","Wer macht wos? Jetzt brauch ma Rollennamen!","Doppelrolle? Da brauch i a gscheite Besetzung!"],"guide-start":["Jetzt wird’s ERnstl! Fang mit genau oam an.","Mei Tipp vom Stammtisch: Erst amoi von oam ausgehn!","Oans pick ma uns raus. Wie vui passen dazu?","Erst oans festhalten, dann auf d’ andere Seitn schaun!","Jetzt schau ma, wer mit wem verbandelt is!"],"guide-reverse":["Kehrtmarsch! Jetzt schaun ma von der andern Seitn.","Und jetzt andersrum! I dreh scho den Huat.","Halbzeit! Jetzt wechseln ma die Seitn.","Jetzt geh ma den Weg zruck. Findst no hoam?","Einmal umdrahn, bittschee! Die Gegenseitn is dran."],"guide-roleStart":["Zwoa Rollen, oans nach’m andern!","Erst den oan Huat aufsetzen. Der zweite kimmt glei!","Gleicher Typ, zwoa Rollen. Bleib erst amoi bei der ersten!"],"guide-roleReverse":["Rollentausch! Jetzt setzt da den andern Huat auf.","Und jetzt spielst die andere Rolln!","Huat wechseln! Wie schaut’s andersrum aus?"],"guide-1:1":["Höchstens oans auf jeder Seitn. Mei, wie romantisch!","Auf jeder Seitn höchstens oans. Da reicht a Zweiertisch!","Links wie rechts höchstens oans. Da komm sogar i mit’m Zähln mit!","Höchstens oans pro Seitn. Da bleibt’s übersichtlich!"],"guide-1:n":["Links höchstens oans, rechts derf’s a bisserl mehr sei!","Rechts is Platz für vui. I hol no a Bankerl!","Rechts derfn’s mehrere sei. Rückts a weng zamm!","Links höchstens oans. Rechts passt a ganze Blaskapelln hin!"],"guide-n:1":["Rechts höchstens oans. Links is Platz für a ganze Schar!","Links derfn’s vui sei. I stell scho Stühl auf!","Links wird’s gmiatlich eng, rechts bleibt’s bei höchstens oam!","Links passt a ganze Elf hin. Rechts höchstens oans!"],"guide-n:m":["Vui mit vui! Da brauch sogar i an Sitzplan.","Auf beiden Seitn Platz für vui. Des wird a Fest!","Vui links, vui rechts. Jetzt brauch ma a Festzelt!","Da derfn auf beiden Seitn mehrere mitmischen!","Vui mit vui! Mei Beziehungsberatung brummt."],"roles":["Oana, zwoa Rollen? Jetzt wird’s ERnstl!","Doppelrolle! Wer spielt heut wen?","Oana hat zwoa Hüat auf. Wie hoaßn die Rollen?","Gleicher Typ, andere Aufgab. Wer macht wos?"],"quip":{"1:1":"Höchstens oans auf jeder Seitn!","1:n":"Oans zu vui. Platz macha!","n:1":"Vui zu oam. Rückts zamm!","n:m":"Vui mit vui! Da brauch i an Sitzplan."},"readings":{"Klasse|hat|Schüler":["A Klass kann [höchstens oan Schüla|mehrere Schüla] ham.","A Schüla kann [höchstens zu oana Klass|zu mehreren Klassn] g’hörn."],"Lehrer|leitet|Klasse":["A Lehrer kann [höchstens oa Klass|mehrere Klassn] leitn.","A Klass kann [höchstens oan Klassenleiter|mehrere Klassenleiter] ham."],"Lehrer|unterrichtet|Fach":["A Lehrer kann [höchstens oa Fach|mehrere Fächer] unterrichtn.","A Fach kann von [höchstens oam Lehrer|mehreren Lehrern] unterrichtet werdn."],"Schüler|erhält|Note":["A Schüla kann [höchstens oa Notn|mehrere Notn] kriagn.","A Notn kann [höchstens zu oam Schüla|zu mehreren Schülan] g’hörn."],"Lehrer|vergibt|Note":["A Lehrer kann [höchstens oa Notn|mehrere Notn] vergebn.","A Notn kann von [höchstens oam Lehrer|mehreren Lehrern] vergeben werdn."],"Note|gehört zu|Fach":["A Notn kann [höchstens zu oam Fach|zu mehreren Fächern] g’hörn.","Zu oam Fach [kann höchstens oa Notn|könna mehrere Notn] g’hörn."],"Mitarbeiter|arbeitet in|Abteilung":["A Mitarbeiter kann in [höchstens oana Abteilung|mehreren Abteilungen] arbeitn.","In oana Abteilung [kann höchstens oana|könna mehrere Mitarbeiter] arbeitn."],"Mitarbeiter|leitet|Abteilung":["A Mitarbeiter kann [höchstens oa Abteilung|mehrere Abteilungen] leitn.","A Abteilung kann von [höchstens oam Mitarbeiter|mehreren Mitarbeitern] gleitet werdn."],"Abteilung|betreut|Projekt":["A Abteilung kann [höchstens oa Projekt|mehrere Projekte] betreun.","A Projekt kann von [höchstens oana Abteilung|mehreren Abteilungen] betreut werdn."],"Mitarbeiter|bearbeitet|Projekt":["A Mitarbeiter kann an [höchstens oam Projekt|mehreren Projekten] arbeitn.","An oam Projekt [kann höchstens oana|könna mehrere Mitarbeiter] arbeitn."],"Mitarbeiter|führt|Mitarbeiter|Führungskraft|Teammitglied":["A Führungskraft kann [höchstens oa Teammitglied|mehrere Teammitglieder] führn.","A Teammitglied kann [höchstens oa Führungskraft|mehrere Führungskräfte] ham."],"Lieferant|liefert|Lieferschein":["A Lieferant kann [höchstens oan Lieferschein|mehrere Lieferscheine] ausstelln.","A Lieferschein kann [höchstens zu oam Lieferanten|zu mehreren Lieferanten] g’hörn."],"Lieferant|hat|Status":["A Lieferant kann [höchstens oan Status|mehrere Statuswerte] ham.","Denselbn Status [kann höchstens oa Lieferant|könna mehrere Lieferanten] ham."],"Lieferant|besitzt|Zertifikat":["A Lieferant kann [höchstens oa Zertifikat|mehrere Zertifikate] ham.","A Zertifikat kann [höchstens zu oam Lieferanten|zu mehreren Lieferanten] g’hörn."],"Lieferschein|enthält|Artikel":["A Lieferschein kann [höchstens oan Artikel|mehrere Artikel] enthaltn.","A Artikel kann auf [höchstens oam Lieferschein|mehreren Lieferscheinen] stehn."]},"dance":"Heit gibt’s an JOIN auf da Tanzfläch’n!"};
+const de = {"greet":["Hallo! Wer ist heute mit wem verbandelt?","Willkommen! Ein Rechteck macht den Anfang.","Der Hut sitzt, die Brille auch. Los geht’s!","Hallo! Wo habe ich bloß meinen Schlüssel gelassen?","So viel Platz! Wer zieht hier ein?","Willkommen! Heute darf angebandelt werden.","Hallo! Schön, dass wir beide zusammenkommen!","Ein Rechteck zum Aufwärmen?","Hat eine Brezel eigentlich eine Beziehung zu sich selbst?","Wer kommt denn da? Herzlich willkommen!","Hallo! Heute bringen wir Ordnung ins Durcheinander.","Für Beziehungen bin ich zuständig. Was hast du vor?","Den Schlüssel habe ich schon mitgebracht!","Hallo! Heute gibt’s Rauten statt Knödel.","Ist „Schnurrbart“ eigentlich ein Attribut von mir?","Los geht’s, bevor die Brotzeit ruft!","Ein Rechteck für mich und eine Raute für uns beide?","Bei mir darfst du Beziehungen auch wieder löschen.","Eine leere Wiese! Was bauen wir hier?","Ein Hut pro Kopf oder gleich mehrere?"],"check-empty":["Allein bin ich noch keine Beziehung!","Wo haben sich die Entitäten versteckt?","So viel Platz! Hier passt ganz Wiesau hinein.","Ich sehe nur Punkte. Wo steckt dein Modell?","Eine leere Wiese! Setzen wir das erste Rechteck."],"check-happy":["Klasse! Dafür gibt’s zwei Daumen hoch.","Mein Schnurrbart wackelt vor Freude!","Das sieht richtig gut aus!","Hut ab! Und das sage ich mit Gamsbart.","Ich finde einfach nichts zum Meckern!","So sauber, dass sich mein Bart darin spiegelt!","Ich ziehe meinen Hut. Den Schlüssel behalte ich!","Meine Prüfliste ist leer. Zeit für eine Brezel!"],"check-thinking":["Eine Kleinigkeit ist mir aufgefallen.","Schauen wir noch einmal genauer hin.","Da zwickt noch eine Kleinigkeit.","Fast! Eines ist mir noch ins Auge gesprungen.","Eine Stelle nehmen wir noch unter die Lupe."],"check-puzzled":["Da kratzt sich sogar ERnstl am Kopf!","Eins nach dem anderen. Das wird schon!","Heute ist was los in der Beziehungsberatung!","Ich kremple die Ärmel hoch. Fangen wir oben an!","Mein Gamsbart steht schon quer. Packen wir’s an!","Dafür brauche ich meine Brille. Der Reihe nach!","Keine Eile. Auch eine Brezel hat mehrere Windungen."],"check-pk":["Mein Schlüssel steckt am Hut. Und deiner?","Donnerwetter! Wer hat den Schlüssel verlegt?","Meine Taschen sind leer. Hast du den Schlüssel?","Ohne Schlüssel stehe ich vor der Tür!","Woran erkenne ich Paul unter lauter Pauls?"],"check-owner":["Dieses Attribut sucht Anschluss!","Zu wem gehörst du denn?","Dieses Attribut wartet noch auf seine Abholung.","Wer nimmt dieses Attribut bei sich auf?","Ein bisschen Anschluss wäre schön!"],"check-rel":["Wir müssen über deine Beziehung reden!","Zum Anbandeln fehlt noch jemand!","Da hängt ein Ende in der Luft!","Eine Beziehung sucht Anschluss. Ich bin zur Stelle!","Wer fehlt denn hier noch?"],"check-card":["Eins oder viele? Das ist hier die Frage!","Wie viele dürfen es sein?","Jetzt wird’s ERnstl! Wie viele passen zusammen?","Eins oder viele? Würfeln hilft hier wenig!","Wie viele dürfen es höchstens sein?"],"check-role":["Ein Entitätstyp, zwei Rollen. Welche?","Wer ist hier wer?","Zwei Hüte, zwei Rollen. Wer trägt welchen?","Wer macht was? Wir brauchen Rollennamen!","Doppelrolle? Zeit für die Besetzung!"],"roles":["Ein Typ, zwei Rollen? Jetzt wird’s ERnstl!","Doppelrolle! Wer spielt heute wen?","Zwei Hüte auf einem Kopf. Wie heißen die Rollen?","Gleicher Typ, andere Aufgabe. Wer macht was?"],"guide-start":["Jetzt wird’s ERnstl! Fang mit genau einer Entität an.","Mein Tipp vom Stammtisch: Starte mit einer Entität.","Eine greifen wir heraus. Wie viele passen dazu?","Eine festhalten und auf die andere Seite schauen!","Wer ist hier mit wem verbandelt?"],"guide-reverse":["Kehrtwende! Jetzt schauen wir von der anderen Seite.","Jetzt andersherum! Ich drehe schon den Hut.","Halbzeit! Wir wechseln die Seiten.","Jetzt geht’s zurück. Findest du den Heimweg?","Einmal umdrehen, bitte! Die Gegenseite ist dran."],"guide-roleStart":["Zwei Rollen, eine nach der anderen!","Erst den einen Hut aufsetzen. Der zweite kommt gleich!","Ein Typ, zwei Rollen. Bleib erst bei der ersten!"],"guide-roleReverse":["Rollentausch! Jetzt kommt der andere Hut.","Und jetzt spielst du die andere Rolle!","Hut wechseln! Wie sieht es andersherum aus?"],"guide-1:1":["Höchstens eins auf jeder Seite. Wie romantisch!","Höchstens eins auf jeder Seite. Ein Zweiertisch reicht!","Beidseits höchstens eins. Da komme ich beim Zählen mit!","Höchstens eins pro Seite. Das bleibt übersichtlich!"],"guide-1:n":["Links höchstens eins, rechts darf es mehr sein!","Rechts ist Platz für viele. Ich hole noch eine Bank!","Rechts dürfen es mehrere sein. Rückt zusammen!","Links höchstens eins. Rechts passt eine Blaskapelle hin!"],"guide-n:1":["Rechts höchstens eins. Links ist Platz für eine ganze Schar!","Links dürfen es viele sein. Ich stelle schon Stühle auf!","Links kann es eng werden, rechts bleibt es bei höchstens einem!","Links passt eine ganze Elf hin. Rechts höchstens eins!"],"guide-n:m":["Viele mit vielen! Da brauche ich einen Sitzplan.","Auf beiden Seiten Platz für viele. Das wird ein Fest!","Viele links, viele rechts. Wir brauchen ein Festzelt!","Auf beiden Seiten dürfen mehrere mitmischen!","Viele mit vielen! Meine Beziehungsberatung brummt."],"quip":{"1:1":"Höchstens eins auf jeder Seite!","1:n":"Eins zu vielen. Platz da!","n:1":"Viele zu einem. Rückt zusammen!","n:m":"Viele mit vielen! Ich brauche einen Sitzplan."},"readings":{"Klasse|hat|Schüler":["Eine Klasse kann [höchstens einen Schüler|mehrere Schüler] haben.","Ein Schüler kann [höchstens einer Klasse|mehreren Klassen] angehören."],"Lehrer|leitet|Klasse":["Ein Lehrer kann [höchstens eine Klasse|mehrere Klassen] leiten.","Eine Klasse kann von [höchstens einem Lehrer|mehreren Lehrern] geleitet werden."],"Lehrer|unterrichtet|Fach":["Ein Lehrer kann [höchstens ein Fach|mehrere Fächer] unterrichten.","Ein Fach kann von [höchstens einem Lehrer|mehreren Lehrern] unterrichtet werden."],"Schüler|erhält|Note":["Ein Schüler kann [höchstens eine Note|mehrere Noten] erhalten.","Eine Note kann [höchstens einem Schüler|mehreren Schülern] zugeordnet sein."],"Lehrer|vergibt|Note":["Ein Lehrer kann [höchstens eine Note|mehrere Noten] vergeben.","Eine Note kann von [höchstens einem Lehrer|mehreren Lehrern] vergeben werden."],"Note|gehört zu|Fach":["Eine Note kann [höchstens einem Fach|mehreren Fächern] zugeordnet sein.","Einem Fach [kann höchstens eine Note|können mehrere Noten] zugeordnet sein."],"Mitarbeiter|arbeitet in|Abteilung":["Ein Mitarbeiter kann in [höchstens einer Abteilung|mehreren Abteilungen] arbeiten.","In einer Abteilung [kann höchstens ein Mitarbeiter|können mehrere Mitarbeiter] arbeiten."],"Mitarbeiter|leitet|Abteilung":["Ein Mitarbeiter kann [höchstens eine Abteilung|mehrere Abteilungen] leiten.","Eine Abteilung kann von [höchstens einem Mitarbeiter|mehreren Mitarbeitern] geleitet werden."],"Abteilung|betreut|Projekt":["Eine Abteilung kann [höchstens ein Projekt|mehrere Projekte] betreuen.","Ein Projekt kann von [höchstens einer Abteilung|mehreren Abteilungen] betreut werden."],"Mitarbeiter|bearbeitet|Projekt":["Ein Mitarbeiter kann [höchstens ein Projekt|mehrere Projekte] bearbeiten.","Ein Projekt kann von [höchstens einem Mitarbeiter|mehreren Mitarbeitern] bearbeitet werden."],"Mitarbeiter|führt|Mitarbeiter|Führungskraft|Teammitglied":["Eine Führungskraft kann [höchstens ein Teammitglied|mehrere Teammitglieder] führen.","Ein Teammitglied kann [höchstens einer Führungskraft|mehreren Führungskräften] unterstellt sein."],"Lieferant|liefert|Lieferschein":["Ein Lieferant kann [höchstens einen Lieferschein|mehrere Lieferscheine] ausstellen.","Ein Lieferschein kann [höchstens einem Lieferanten|mehreren Lieferanten] zugeordnet sein."],"Lieferant|hat|Status":["Ein Lieferant kann [höchstens einen Status|mehrere Statuswerte] haben.","Denselben Status [kann höchstens ein Lieferant|können mehrere Lieferanten] haben."],"Lieferant|besitzt|Zertifikat":["Ein Lieferant kann [höchstens ein Zertifikat|mehrere Zertifikate] besitzen.","Ein Zertifikat kann [höchstens einem Lieferanten|mehreren Lieferanten] zugeordnet sein."],"Lieferschein|enthält|Artikel":["Ein Lieferschein kann [höchstens einen Artikel|mehrere Artikel] enthalten.","Ein Artikel kann auf [höchstens einem Lieferschein|mehreren Lieferscheinen] stehen."]},"dance":"Heute gibt’s einen JOIN auf der Tanzfläche!","review":{"empty":"Die Arbeitsfläche ist leer. Lege zuerst einen Entitätstyp an.","ok":"Keine formalen Fehler gefunden.","scope":"Ob dein Modell zur Aufgabe passt, entscheidest du anhand des Aufgabentexts.","select":"Klicke auf einen Eintrag, um das Element auszuwählen.","hintOnly":"Keine formalen Fehler. Wie begründest du deine Entscheidung?","pk":"Woran erkennst du eine einzelne Entität eindeutig? Markiere das passende Attribut oder die passende Kombination als Primärschlüssel.","owner":"Wen oder was beschreibt das Attribut? Ordne es einem Entitätstyp oder einer Beziehung zu.","card":"Wie viele Zuordnungen sind in jeder Richtung höchstens möglich? Bestimme beide Seiten neu.","rel":"Welche Entitätstypen verbindet die Raute? Ergänze die fehlenden Verbindungen. Bei einer Rekursion wählst du zweimal denselben Typ.","role":"Welche Rolle hat jede Seite? Gib der rekursiven Beziehung zwei unterschiedliche Rollennamen, etwa „Vorgesetzte“ und „Teammitglied“.","noun":"Lies die Beziehung als Satz. Passt ein Verb besser? Zum Beispiel „Kunde bestellt Artikel“.","composite":"Brauchst du alle markierten Attribute, um eine Entität eindeutig zu erkennen? Prüfe, ob eines entfallen kann.","isolated":"Dieser Entitätstyp steht für sich. Beschreibt die Aufgabe eine Verbindung zu einem anderen Entitätstyp?","attributeName":"Der Name kommt hier mehrfach vor. Meinst du dieselbe Eigenschaft oder brauchst du genauere Namen?","entityName":"Zwei Entitätstypen heißen gleich. Haben sie dieselbe Bedeutung oder solltest du sie genauer benennen?","placement":"Gehört der Wert zur Verbindung selbst oder beschreibt er die Entität auf der n-Seite? Beides kann je nach Aufgabe sinnvoll sein.","many":"n-Seite","key":"Schlüssel","ownerLabel":"Zugeordnet zu","terms":{"E":["Ein Entitätstyp ist mit einer Klasse in der Programmierung vergleichbar, eine einzelne Entität mit einem Objekt dieser Klasse.","Schüler ist der Typ. Mia mit der SchülerID 104 ist eine konkrete Entität."],"R":["Eine Beziehung verbindet konkrete Entitäten. Die Raute steht für den Beziehungstyp.","Mia belegt Informatik. „belegt“ verbindet Schüler und Fach."],"A":["Ein Attribut beschreibt eine Eigenschaft einer Entität oder einer Beziehung.","„Name“ ist ein Attribut, „Mia“ sein Wert. „Menge“ kann zur Beziehung „enthält“ gehören."],"K":["Ein Primärschlüssel identifiziert eine Entität eindeutig. Er kann aus mehreren Attributen bestehen.","Zwei Schüler können Mia heißen. Ihre SchülerIDs unterscheiden sich."],"link":["Verbinde ein Attribut mit seinem Entitätstyp oder seiner Beziehung.","Wählst du zwei Entitätstypen, öffnet sich der Dialog für die Beziehung."]}},"check-advice":["Das kann so passen. Wie würdest du es begründen?","Zeit für einen zweiten Blick!","Was steht dazu im Aufgabentext?"]};
+const opf = {"greet":["Servus! Na, wer is heut mit wem verbandelt?","Griaß di! Fang ma mit am Kastl an.","Servus! Mei Huat sitzt, die Brilln sitzt. Pack ma’s!","Griaß di! Wo hab i bloß mein Schlüssel hingetan?","Hawedere! So vui Platz – wer zieht da ein?","Servus! A bisserl Anbandeln is heut Pflicht.","Griaß di! Schön, dass ma zwoa zammkemma!","Servus! Erst a Kastl, dann schau ma weiter.","Griaß di! Is a Brezn mit sich selber verbandelt?","Mei, wer kimmt denn da? Grüß di!","Hawedere! Heut bring ma Ordnung ins Durcheinander.","Griaß di! Für Beziehungen bin i zuständig.","Servus! Den Schlüssel hab i scho dabei.","Ja servus! Wo san denn all die Entitäten hin?","Griaß di! Is „Schnauzer“ jetzt a Attribut von mir?","Servus! Auf geht’s, bevor die Brotzeit ruft!","Griaß di! Heut gibt’s Rauten statt Knödel.","Hawedere! Bei mir darfst fei Beziehungen löschen.","Servus! A leere Wiesn – bau ma wos drauf?","Griaß di! A Huat pro Kopf oder glei mehrere?"],"check-empty":["Alloa bin i aa koa Beziehung!","Ja wo san’s denn, die Entitäten?","Mei, so vui Platz! Da passt ja ganz Wiesau nei.","I seh bloß Pünktl. Wo steckt denn dei Modell?","A leere Wiesn! Setz ma den ersten Kasten her."],"check-happy":["Sauber! Do heb i glei beide Daumen.","Basst! Da wackelt bloß mei Schnauzer.","Sakrisch guad! Des schaut sauber aus.","Hut ab! Und des sag i mit Gamsbart.","Do legst di nieder! I find nix zum Granteln.","So sauber, da spiegelt si mei Schnauzer drin!","Da zieh i mein Huat. Den Schlüssel behalt i aber!","Mei Prüflistn is leer. Zeit für a Brezn!"],"check-thinking":["Hm … a Kleinigkeit hätt i no.","Schau ma uns des no amoi an.","Halt, do zwickt’s no a bisserl.","Fast! Oans is mir no ins Aug g’sprunga.","A Kleinigkeit no, dann schau ma weiter."],"check-puzzled":["Ui, do kratzt si sogar da ERnstl am Kopf!","Oans nach’m andern, dann wird des scho.","Mei, heut is wos los in da Beziehungsberatung!","I krempel scho die Ärmel auf. Fang ma oben an!","Mei Gamsbart steht scho quer. Pack ma’s an!","Da brauch i mei Brilln. Geh ma’s der Reih nach durch!","Nur koa Hektik! A Brezn is aa ned auf oamoi verdreht."],"check-pk":["I hab an Schlüssel am Kopf. Und du im Modell?","Sapperlot, wo is denn da Schlüssel?","Mei Hosentaschn is leer. Hast du den Schlüssel?","Ohne Schlüssel steh i vor da Tür!","Woran erkenn i denn den Seppl unter lauter Seppln?"],"check-owner":["Des Attribut sucht no Anschluss!","Zu wem g’hörst denn du?","Des Attribut steht da wie bestellt und ned abgholt.","Na, wer nimmt denn des Attribut bei sich auf?","A bisserl Anschluss wär fei schee!"],"check-rel":["Da müss ma über eure Beziehung reden!","Zum Anbandeln fehlt no wer!","Da hängt no a End in da Luft!","A Beziehung sucht Anschluss. I bin scho zur Stell!","Wer fehlt denn da beim Anbandeln?"],"check-card":["Oans oder viele? Des is hier die Frage!","Wie viele derfens denn sei?","Jetzt wird’s ERnstl! Wie vui passen da zamm?","Oans oder vui? Da hilft koa Würfeln!","Wie vui derfn’s höchstens sei?"],"check-role":["Oa Entitätstyp, zwoa Rollen. Welche denn?","Wer is jetzt wer?","Zwoa Hüat, zwoa Rollen. Wer trägt welchen?","Wer macht wos? Jetzt brauch ma Rollennamen!","Doppelrolle? Da brauch i a gscheite Besetzung!"],"guide-start":["Jetzt wird’s ERnstl! Fang mit genau oam an.","Mei Tipp vom Stammtisch: Erst amoi von oam ausgehn!","Oans pick ma uns raus. Wie vui passen dazu?","Erst oans festhalten, dann auf d’ andere Seitn schaun!","Jetzt schau ma, wer mit wem verbandelt is!"],"guide-reverse":["Kehrtmarsch! Jetzt schaun ma von der andern Seitn.","Und jetzt andersrum! I dreh scho den Huat.","Halbzeit! Jetzt wechseln ma die Seitn.","Jetzt geh ma den Weg zruck. Findst no hoam?","Einmal umdrahn, bittschee! Die Gegenseitn is dran."],"guide-roleStart":["Zwoa Rollen, oans nach’m andern!","Erst den oan Huat aufsetzen. Der zweite kimmt glei!","Gleicher Typ, zwoa Rollen. Bleib erst amoi bei der ersten!"],"guide-roleReverse":["Rollentausch! Jetzt setzt da den andern Huat auf.","Und jetzt spielst die andere Rolln!","Huat wechseln! Wie schaut’s andersrum aus?"],"guide-1:1":["Höchstens oans auf jeder Seitn. Mei, wie romantisch!","Auf jeder Seitn höchstens oans. Da reicht a Zweiertisch!","Links wie rechts höchstens oans. Da komm sogar i mit’m Zähln mit!","Höchstens oans pro Seitn. Da bleibt’s übersichtlich!"],"guide-1:n":["Links höchstens oans, rechts derf’s a bisserl mehr sei!","Rechts is Platz für vui. I hol no a Bankerl!","Rechts derfn’s mehrere sei. Rückts a weng zamm!","Links höchstens oans. Rechts passt a ganze Blaskapelln hin!"],"guide-n:1":["Rechts höchstens oans. Links is Platz für a ganze Schar!","Links derfn’s vui sei. I stell scho Stühl auf!","Links wird’s gmiatlich eng, rechts bleibt’s bei höchstens oam!","Links passt a ganze Elf hin. Rechts höchstens oans!"],"guide-n:m":["Vui mit vui! Da brauch sogar i an Sitzplan.","Auf beiden Seitn Platz für vui. Des wird a Fest!","Vui links, vui rechts. Jetzt brauch ma a Festzelt!","Da derfn auf beiden Seitn mehrere mitmischen!","Vui mit vui! Mei Beziehungsberatung brummt."],"roles":["Oana, zwoa Rollen? Jetzt wird’s ERnstl!","Doppelrolle! Wer spielt heut wen?","Oana hat zwoa Hüat auf. Wie hoaßn die Rollen?","Gleicher Typ, andere Aufgab. Wer macht wos?"],"quip":{"1:1":"Höchstens oans auf jeder Seitn!","1:n":"Oans zu vui. Platz macha!","n:1":"Vui zu oam. Rückts zamm!","n:m":"Vui mit vui! Da brauch i an Sitzplan."},"readings":{"Klasse|hat|Schüler":["A Klass kann [höchstens oan Schüla|mehrere Schüla] ham.","A Schüla kann [höchstens zu oana Klass|zu mehreren Klassn] g’hörn."],"Lehrer|leitet|Klasse":["A Lehrer kann [höchstens oa Klass|mehrere Klassn] leitn.","A Klass kann [höchstens oan Klassenleiter|mehrere Klassenleiter] ham."],"Lehrer|unterrichtet|Fach":["A Lehrer kann [höchstens oa Fach|mehrere Fächer] unterrichtn.","A Fach kann von [höchstens oam Lehrer|mehreren Lehrern] unterrichtet werdn."],"Schüler|erhält|Note":["A Schüla kann [höchstens oa Notn|mehrere Notn] kriagn.","A Notn kann [höchstens zu oam Schüla|zu mehreren Schülan] g’hörn."],"Lehrer|vergibt|Note":["A Lehrer kann [höchstens oa Notn|mehrere Notn] vergebn.","A Notn kann von [höchstens oam Lehrer|mehreren Lehrern] vergeben werdn."],"Note|gehört zu|Fach":["A Notn kann [höchstens zu oam Fach|zu mehreren Fächern] g’hörn.","Zu oam Fach [kann höchstens oa Notn|könna mehrere Notn] g’hörn."],"Mitarbeiter|arbeitet in|Abteilung":["A Mitarbeiter kann in [höchstens oana Abteilung|mehreren Abteilungen] arbeitn.","In oana Abteilung [kann höchstens oana|könna mehrere Mitarbeiter] arbeitn."],"Mitarbeiter|leitet|Abteilung":["A Mitarbeiter kann [höchstens oa Abteilung|mehrere Abteilungen] leitn.","A Abteilung kann von [höchstens oam Mitarbeiter|mehreren Mitarbeitern] gleitet werdn."],"Abteilung|betreut|Projekt":["A Abteilung kann [höchstens oa Projekt|mehrere Projekte] betreun.","A Projekt kann von [höchstens oana Abteilung|mehreren Abteilungen] betreut werdn."],"Mitarbeiter|bearbeitet|Projekt":["A Mitarbeiter kann an [höchstens oam Projekt|mehreren Projekten] arbeitn.","An oam Projekt [kann höchstens oana|könna mehrere Mitarbeiter] arbeitn."],"Mitarbeiter|führt|Mitarbeiter|Führungskraft|Teammitglied":["A Führungskraft kann [höchstens oa Teammitglied|mehrere Teammitglieder] führn.","A Teammitglied kann [höchstens oa Führungskraft|mehrere Führungskräfte] ham."],"Lieferant|liefert|Lieferschein":["A Lieferant kann [höchstens oan Lieferschein|mehrere Lieferscheine] ausstelln.","A Lieferschein kann [höchstens zu oam Lieferanten|zu mehreren Lieferanten] g’hörn."],"Lieferant|hat|Status":["A Lieferant kann [höchstens oan Status|mehrere Statuswerte] ham.","Denselbn Status [kann höchstens oa Lieferant|könna mehrere Lieferanten] ham."],"Lieferant|besitzt|Zertifikat":["A Lieferant kann [höchstens oa Zertifikat|mehrere Zertifikate] ham.","A Zertifikat kann [höchstens zu oam Lieferanten|zu mehreren Lieferanten] g’hörn."],"Lieferschein|enthält|Artikel":["A Lieferschein kann [höchstens oan Artikel|mehrere Artikel] enthaltn.","A Artikel kann auf [höchstens oam Lieferschein|mehreren Lieferscheinen] stehn."]},"dance":"Heit gibt’s an JOIN auf da Tanzfläch’n!","review":{"empty":"Do is no nix. Fang mit am Entitätstyp an.","ok":"Formal passt’s. I hab koan Fehler g’fundn.","scope":"Ob’s zur Aufgab passt, musst mit’m Aufgabentext vergleichen.","select":"Klick auf an Eintrag, dann zeig i dir des Element.","hintOnly":"Formal passt’s. Schau dir die Fragen no amoi an.","pk":"Woran erkennst genau a Entität? Markier des passende Attribut oder die passende Kombination als Primärschlüssel.","owner":"Zu wem g’hört des Attribut? Verbind’s mit am Entitätstyp oder mit ana Beziehung.","card":"Wie vui Zuordnungen derf’s auf jeder Seitn höchstens gebn? Bestimm beide Seiten no amoi.","rel":"Wen verbindet die Raute? Ergänz, was fehlt. Bei a Rekursion nimmst zweimal denselben Entitätstyp.","role":"Wer macht da was? Gib jeder Seitn an eigenen Rollennamen, zum Beispiel „Vorgesetzte“ und „Teammitglied“.","noun":"Lies die Beziehung als Satz. Passt a Verb besser? Zum Beispiel „Kunde bestellt Artikel“.","composite":"Brauchst alle markierten Attribute, damit du a Entität eindeutig erkennst? Schau, ob eins wegkann.","isolated":"Der Entitätstyp steht ganz alloa do. Steht in der Aufgab, mit wem der verbandelt is?","attributeName":"Den Namen gibt’s do öfter. Moanst dieselbe Eigenschaft oder brauchst genauere Namen?","entityName":"Zwoa Entitätstypen hoaßn gleich. Moanst dasselbe oder brauchst genauere Namen?","placement":"G’hört der Wert zur Verbindung selber oder zur Entität auf der n-Seitn? Je nach Aufgab kann beides passen.","many":"n-Seite","key":"Schlüssel","ownerLabel":"Zugeordnet zu","terms":{"E":["An Entitätstyp kannst mit ana Klasse beim Programmieren vergleichen, a einzelne Entität mit am Objekt der Klasse.","Schüler is der Typ. D’Mia mit der SchülerID 104 is a einzelne Entität."],"R":["A Beziehung verbindet konkrete Entitäten. Die Raute steht für den Beziehungstyp.","D’Mia belegt Informatik. „belegt“ verbindet Schüler und Fach."],"A":["A Attribut beschreibt a Eigenschaft von a Entität oder a Beziehung.","„Name“ is des Attribut, „Mia“ der Wert. „Menge“ kann zur Beziehung „enthält“ g’hörn."],"K":["Am Primärschlüssel erkennst a Entität eindeutig. Der kann aus mehreren Attributen bestehn.","Zwoa Schüler können Mia hoaßn. Die SchülerIDs san verschieden."],"link":["Verbind des Attribut mit seinem Entitätstyp oder seiner Beziehung.","Wählst zwoa Entitätstypen, geht der Beziehungsdialog auf."]}},"check-advice":["Des kann scho passen. Wie würdst es begründen?","Schau ma no amoi genau hi!","Was steht denn dazu in der Aufgab?"]};
 const models = [schule, unternehmen, wiesautrade];
 const languages = { de, opf };
 ;
@@ -528,6 +552,75 @@ function valid(m) {
 }
 ;
 
+// rules.js
+function normalizedName(value) {
+  return (value || '').normalize('NFC').trim().replace(/\s+/gu,' ').toLocaleLowerCase('de');
+}
+function distinctRoles(roles) {
+  return Array.isArray(roles) && roles.length === 2 && roles.every(r=>normalizedName(r)) &&
+    normalizedName(roles[0]) !== normalizedName(roles[1]);
+}
+
+// Nur eindeutige, häufige Beispiele ansprechen. Keine Wortarten aus Großschreibung ableiten.
+const relationNouns = new Set([
+  'beziehung','zuordnung','teilnahme','anmeldung','bestellung','lieferung','ausleihe',
+  'buchung','betreuung','leitung','zugehörigkeit','besitz','unterricht','einsatz',
+  'verwaltung','mitgliedschaft','benotung','vergabe','verkauf','kauf','reservierung',
+  'beschäftigung','verbindung','zuteilung','abholung','miete','ausgabe','bewertung'
+]);
+
+// Reine Modellprüfung. Keine Änderungen am Dokument und keine Abhängigkeit von der Anzeige.
+function inspectModel(nodes) {
+  const result = [];
+  const entities = nodes.filter(n=>n.t==='E');
+  const index = new Map(nodes.map(n=>[n.id,n]));
+  const connected = new Set();
+  const keys = new Map(), names = new Map();
+  function add(level, code, n, detail='') {
+    result.push({level, code, id:n.id, name:n.name, detail});
+  }
+  for (const n of nodes) {
+    if (n.t==='R') {
+      const ends = n.ends.map(id=>index.get(id));
+      for (const end of ends) if (end?.t==='E') connected.add(end.id);
+      if (!ends.every(e=>e?.t==='E')) add('error','rel',n);
+      if (!cards.includes(n.card)) add('error','card',n);
+      if (ends[0] && ends[0]===ends[1] && !distinctRoles(n.roles)) add('error','role',n);
+      if (relationNouns.has(normalizedName(n.name))) add('hint','noun',n);
+      continue;
+    }
+    const owner = index.get(n.owner);
+    if (n.t==='A') {
+      if (!owner) {
+        add('error','owner',n);
+        continue;
+      }
+      if (n.pk) {
+        if (!keys.has(owner.id)) keys.set(owner.id,[]);
+        keys.get(owner.id).push(n.name);
+      }
+      if (owner.t==='R' && ['1:n','n:1'].includes(owner.card) && owner.ends.every(id=>index.has(id))) {
+        const many = index.get(owner.ends[owner.card==='1:n' ? 1 : 0]);
+        add('hint','placement',n,many.name);
+      }
+    }
+    // Namen nur innerhalb desselben Eigentümers vergleichen, je Gruppe ein Hinweis.
+    const scope = JSON.stringify([n.t,n.owner,normalizedName(n.name)]);
+    if (!names.has(scope)) names.set(scope,[]);
+    const group = names.get(scope);
+    group.push(n);
+    if (group.length===2) add('hint',n.t==='E'?'entityName':'attributeName',n,owner?.name);
+  }
+  for (const n of entities) {
+    const key = keys.get(n.id) || [];
+    if (!key.length) add('error','pk',n);
+    if (key.length>1) add('hint','composite',n,key.join(' + '));
+    if (entities.length>1 && !connected.has(n.id)) add('hint','isolated',n);
+  }
+  return result;
+}
+;
+
 // state.js
 const state = {
   recovery: null,
@@ -549,6 +642,7 @@ const state = {
   db: null,
   changed: false,
   voice: 'opf',
+  termsEnabled: true,
   tipsEnabled: true
 };
 const uuid = () => 'x' + Math.random().toString(36).slice(2, 12),
@@ -1050,7 +1144,7 @@ function readingTexts(n) {
   const nodes = n.ends.map(id => by(id)),
     rec = self(n),
     op = state.voice === 'opf';
-  if (!nodes.every(Boolean) || !cards.includes(n.card) || rec && (!n.roles?.every(r => r.trim()) || n.roles[0] === n.roles[1])) return null;
+  if (!nodes.every(Boolean) || !cards.includes(n.card) || rec && !distinctRoles(n.roles)) return null;
   const names = rec ? n.roles : nodes.map(o => o.name),
     parts = [nodes[0].name, n.name, nodes[1].name, ...(rec ? names : [])];
   const template = parts.some(t => t.includes('|')) ? null : languages[state.voice].readings[parts.join('|')];
@@ -1180,19 +1274,79 @@ function bindTips() {
 }
 ;
 
+// terms.js
+const termKey = 'ernstl.toolDefinitions';
+function termHtml(key) {
+  const [definition, example] = languages[state.voice].review.terms[key];
+  return '<b>'+esc(types[key])+'</b><p>'+esc(definition)+'</p><small>'+esc(example)+'</small>';
+}
+function glossaryHtml() {
+  return '<details class="glossary"><summary>Fachbegriffe kurz erklärt</summary>'+
+    Object.keys(types).map(key=>'<section>'+termHtml(key)+'</section>').join('')+'</details>';
+}
+function bindTerms() {
+  const tip = document.createElement('div');
+  tip.id='termTip';
+  tip.hidden=true;
+  tip.setAttribute('role','tooltip');
+  document.body.append(tip);
+  let timer, active;
+  function hide() {
+    clearTimeout(timer);
+    if (active) active.removeAttribute('aria-describedby');
+    active=null;
+    tip.hidden=true;
+  }
+  function schedule(button) {
+    hide();
+    if (!state.termsEnabled) return;
+    timer=setTimeout(()=>{
+      if (state.drag || document.querySelector('dialog[open], #contextActions:not([hidden])')) return;
+      active=button;
+      tip.innerHTML=termHtml(button.dataset.do);
+      tip.hidden=false;
+      const r=button.getBoundingClientRect();
+      tip.style.left=Math.max(6,Math.min(innerWidth-tip.offsetWidth-6,r.right+8))+'px';
+      tip.style.top=Math.max(6,Math.min(innerHeight-tip.offsetHeight-6,r.top))+'px';
+      button.setAttribute('aria-describedby',tip.id);
+    },600);
+  }
+  for(const button of $('palette').querySelectorAll('.tool')) {
+    button.setAttribute('aria-label',types[button.dataset.do]);
+    button.removeAttribute('title');
+    button.onpointerenter=e=>{if(e.pointerType!=='touch'&&!e.buttons)schedule(button)};
+    button.onpointerleave=hide;
+    button.onfocus=()=>{if(button.matches(':focus-visible'))schedule(button)};
+    button.onblur=hide;
+  }
+  document.addEventListener('keydown',e=>{
+    if (!tip.hidden && e.key==='Escape') { e.stopImmediatePropagation(); e.preventDefault(); }
+    hide();
+  },true);
+  document.addEventListener('pointerdown',hide,true);
+  document.addEventListener('dragstart',hide,true);
+  document.addEventListener('scroll',hide,true);
+  window.addEventListener('blur',hide);
+  window.addEventListener('resize',hide);
+}
+;
+
 // language.js
 const voiceKey = 'ernstl.commentLanguage';
 try {
+  state.termsEnabled = localStorage.getItem(termKey) !== 'off';
   if (localStorage.getItem(voiceKey) === 'de') state.voice = 'de';
 } catch {}
 function voiceSettings() {
-  modal('Einstellungen', '<fieldset id="voiceOptions"><legend>Wie soll ERnstl mit dir sprechen?</legend>' + '<label><input type="radio" name="voice" value="opf">Oberpfälzisch<small>Standard</small></label>' + '<label><input type="radio" name="voice" value="de">Hochdeutsch</label></fieldset>' + '<div class="coach"><span class="face wink" aria-hidden="true"></span><div id="voiceSample" aria-live="polite"></div></div>' + '<label id="tipsOption"><input type="checkbox" name="tips" ' + (state.tipsEnabled ? 'checked' : '') + '>Beziehungen beim Überfahren erklären</label><small>Halte die Maus kurz über eine Raute. Auf dem Tablet tippst du die Raute und dann das ⓘ an. Die Pfeile zeigen beide Leserichtungen.</small>' + '<small>Die Sprachwahl gilt für Begrüßungen, Kommentare und Sprechblasen. Fachliche Erklärungen bleiben auf Hochdeutsch. Die Auswahl wird in diesem Browser gespeichert.</small>', 'Übernehmen', f => {
+  modal('Einstellungen', '<fieldset id="voiceOptions"><legend>Wie soll ERnstl mit dir sprechen?</legend>' + '<label><input type="radio" name="voice" value="opf">Oberpfälzisch<small>Standard</small></label>' + '<label><input type="radio" name="voice" value="de">Hochdeutsch</label></fieldset>' + '<div class="coach"><span class="face wink" aria-hidden="true"></span><div id="voiceSample" aria-live="polite"></div></div>' + '<label id="tipsOption"><input type="checkbox" name="tips" ' + (state.tipsEnabled ? 'checked' : '') + '>Beziehungen beim Überfahren erklären</label><small>Halte die Maus kurz über eine Raute. Auf dem Tablet tippst du die Raute und dann das ⓘ an. Die Pfeile zeigen beide Leserichtungen.</small>' + '<label id="termsOption"><input type="checkbox" name="terms" ' + (state.termsEnabled?'checked':'') + '>Fachbegriffe beim Überfahren der Werkzeuge erklären</label><small>Die Sprache gilt auch für die Modellprüfung und die Fachbegriffe. Die Auswahl wird in diesem Browser gespeichert.</small>', 'Übernehmen', f => {
     state.voice = f.voice === 'de' ? 'de' : 'opf';
     state.tipsEnabled = !!f.tips;
+    state.termsEnabled = !!f.terms;
     syncPin();
     inspector();
     if (!state.doc.nodes.length) greet(true);
     try {
+      localStorage.setItem(termKey, state.termsEnabled ? 'on' : 'off');
       localStorage.setItem(voiceKey, state.voice);
       localStorage.setItem(tipKey, state.tipsEnabled ? 'on' : 'off');
       note('Einstellungen gespeichert.');
@@ -1261,9 +1415,13 @@ function render() {
     const count = state.doc.nodes.filter(n => n.t === t).length;
     return '<span>' + icon(t) + count + ' ' + (count === 1 ? types[t] : ['Entitätstypen', 'Beziehungen', 'Attribute'][i]) + '</span>';
   }).join('');
-  const count = issues().length;
+  const findings = issues();
+  const count = findings.length;
+  const hasErrors = findings.some(f=>f.level==='error');
+  $('check').classList.toggle('hasErrors',hasErrors);
+  $('check').classList.toggle('clean',!count && state.doc.nodes.length>0);
   $('check').innerHTML = icon(count ? 'warning' : 'check') + 'Modell prüfen' + (count ? ' (' + count + ')' : '');
-  $('check').classList.toggle('warn', !!count);
+  $('check').classList.toggle('warn', !!count && !hasErrors);
   for (const [k, v] of Object.entries({
     save: state.doc.nodes.length,
     arrange: state.doc.nodes.length,
@@ -1279,27 +1437,42 @@ function render() {
 
 // validation.js
 function issues() {
-  const out = [];
-  for (const n of state.doc.nodes) {
-    const warn = (t, kind) => out.push([n.id, n.name + ' – ' + t, kind]);
-    if (n.t === 'E' && !attrs(n).some(a => a.pk)) warn('Welches Attribut identifiziert eine Entität eindeutig?', 'pk');
-    if (n.t === 'A' && !n.owner) warn('Zuordnung fehlt.', 'owner');
-    if (n.t === 'R' && !cards.includes(n.card)) warn('Kardinalität bitte neu bestimmen.', 'card');
-    if (n.t === 'R' && n.ends.includes(null)) warn('Es fehlen beteiligte Entitätstypen.', 'rel');
-    if (self(n) && (!n.roles || n.roles[0] === n.roles[1])) warn('Bitte zwei verschiedene Rollen festlegen.', 'role');
-    if (state.doc.nodes.some(b => b !== n && b.t === n.t && b.owner === n.owner && b.name.toLowerCase() === n.name.toLowerCase() && n.t !== 'R')) warn('Name mehrfach vergeben.');
-  }
-  return out;
+  return inspectModel(state.doc.nodes);
 }
+
 function showCheck() {
-  const hints = issues(),
-    count = hints.length;
-  const mood = !state.doc.nodes.length ? 'empty' : !count ? 'happy' : count === 1 ? 'thinking' : 'puzzled';
-  const key = mood === 'thinking' ? hints[0][2] || mood : mood;
-  const quip = nextQuip('check-' + key);
-  const summary = mood === 'empty' ? 'Die Zeichenfläche ist leer. Lege zuerst einen Entitätstyp an.' : !count ? 'Keine formalen Auffälligkeiten gefunden.' : count === 1 ? '1 Hinweis zur Struktur' : ' ' + count + ' Hinweise zur Struktur';
-  const list = count ? '<div class="stack list">' + hints.map(([id, s]) => btn('pick:' + id, 'warning', s, esc(s))).join('') + '</div>' : '';
-  modal('Modell prüfen', '<div class="row feedback ' + mood + '"><span aria-hidden="true" class="face"></span><div><strong>' + quip + '</strong>' + summary.trim() + '</div></div>' + list + '<small>' + (count ? 'Klicke auf einen Hinweis, um das Element auszuwählen. ' : '') + 'Geprüft werden Namen, Zuordnungen, Schlüssel und vollständige Verbindungen. Ob das Modell zum Aufgabentext passt, musst du fachlich beurteilen.</small>');
+  const findings = issues();
+  const text = languages[state.voice].review;
+  const errors = findings.filter(f=>f.level==='error');
+  const hints = findings.filter(f=>f.level==='hint');
+  const emptyCanvas = !state.doc.nodes.length;
+  const mood = emptyCanvas ? 'empty' : !findings.length ? 'happy' :
+    (errors.length || hints.length)===1 ? 'thinking' : 'puzzled';
+  const key = hints.length && !errors.length ? 'advice' :
+    errors.length===1 ? errors[0].code : mood;
+  const quip = nextQuip('check-'+key);
+  const summary = emptyCanvas ? text.empty : errors.length
+    ? errors.length+' Fehler'+(hints.length?' · '+hints.length+(hints.length===1?' Hinweis':' Hinweise'):'')
+    : hints.length ? text.hintOnly : text.ok;
+
+  function group(items,title,level) {
+    if (!items.length) return '';
+    const rows = items.map(f=>{
+      const label = f.code==='placement' ? text.many : f.code==='composite' ? text.key : text.ownerLabel;
+      const detail = f.detail ? '<small>'+esc(label)+' · '+esc(f.detail)+'</small>' : '';
+      return '<button type="button" class="finding" data-rule="'+f.code+'" data-do="pick:'+esc(f.id)+'">'+
+        '<b>'+esc(f.name)+'</b>'+detail+'<span>'+esc(text[f.code])+'</span></button>';
+    });
+    return '<section class="'+level+'"><h3>'+title+' ('+items.length+')</h3>'+rows.join('')+'</section>';
+  }
+
+  const level = emptyCanvas ? 'neutral' : errors.length ? 'errors' : hints.length ? 'advice' : 'success';
+  modal('Modell prüfen',
+    '<div class="row feedback '+mood+' '+level+'"><span aria-hidden="true" class="face"></span><div><strong>'+
+    esc(quip)+'</strong>'+esc(summary)+'</div></div>'+
+    (findings.length ? '<div class="reviewList">'+group(errors,'Fehler','errors')+
+      group(hints,hints.length===1?'Hinweis':'Hinweise','advice')+'</div>' : '')+
+    (emptyCanvas ? '' : '<small>'+(findings.length?esc(text.select)+' ':'')+esc(text.scope)+'</small>'));
 }
 ;
 
@@ -2113,7 +2286,7 @@ function handle(a) {
  <div class="coach"><span class="face wink" aria-hidden="true"></span><div><strong>ER-Modelle erstellen und prüfen (SIM)</strong>
  <span class="release">Version ${config.version} · ${config.release}</span>
  Mit KI-Unterstützung entwickelt.</div></div>
- <p>ERnstl hilft dir, Entitätstypen, Attribute und Beziehungen zu modellieren. Die Modellprüfung erkennt formale Auffälligkeiten. Ob dein Modell zur Aufgabe passt, entscheidest du.</p>
+ <p>ERnstl hilft dir, Entitätstypen, Attribute und Beziehungen zu modellieren. Die Modellprüfung unterscheidet formale Fehler und Denkanstöße. Ob dein Modell zur Aufgabe passt, entscheidest du.</p>
  <details open><summary>Speichern und Datenschutz</summary>
  <p>Deine Modelle bleiben im Browser. ERnstl lädt sie nicht auf einen Server hoch. Wenn der Browser es erlaubt, sichert er den letzten Bearbeitungsstand lokal und merkt sich die Begrüßung für diesen Tab. Deine Einstellungen speichert ERnstl im Browserprofil, bis du sie änderst oder die Website-Daten löschst.</p>
  <p>Am Schul-PC kann die nächste Person im selben Browserprofil den letzten Stand eventuell wieder öffnen. Verwende erfundene Daten und sichere deine Arbeit über <b>Speichern</b> als <b>.erm</b>-Datei.</p>
@@ -2123,7 +2296,7 @@ function handle(a) {
  </div>`);
       break;
     case 'help':
-      modal('Hilfe & Tastenkürzel', '<p><b>Rechtsklick</b> oder <b>Umschalt+F10</b> öffnet passende Aktionen. <b>Strg+A</b> wählt alles aus.</p><p><b>Verschieben</b> · Attribute folgen ihrem Rechteck oder ihrer Raute. Halte Alt beim Ziehen für freie Bewegung ohne automatisch mitgenommene Attribute. Bei aktivem Raster helfen blaue Linien beim Ausrichten.</p><p><b>Pfeiltasten</b> verschieben die Auswahl um eine Einheit, mit Umschalt um zehn. Alt bewegt nur die markierten Elemente.</p><p>Fahre über eine Raute oder wähle sie aus und tippe auf ⓘ. Jede Zeile hebt die Kardinalität am Ziel hervor. Esc schließt die Erklärung.</p><p><b>E</b> Entitätstyp · <b>B</b> Beziehung · <b>A</b> Attribut · <b>P</b> Primärschlüssel</p><p>„Entitätstyp“ wählen und auf freie Stellen klicken. Esc beendet das Werkzeug. „Beziehung“ wählen, zwei Rechtecke anklicken und beide Fragen beantworten. Für eine rekursive Beziehung zweimal dasselbe Rechteck wählen und die Rollen benennen. Ein Klick auf „Attribut“ ordnet es dem markierten Rechteck oder der Raute zu. Doppelklick zum Umbenennen.</p><p><b>V</b> Verbinden. Wähle nacheinander zwei Elemente. Bei zwei Rechtecken entsteht eine Raute. Klicke eine Kardinalität an, um sie zu ändern. Eine Linie anklicken, um sie zu trennen.</p><p><b>Umschalt + Klick</b> oder Rahmen ziehen für Mehrfachauswahl. <b>Leertaste + Ziehen</b> verschiebt die Ansicht. <b>L</b> ordnet das Modell automatisch an. Mausrad zoomt, <b>F</b> passt ein. <b>Esc</b> beendet das Werkzeug.</p><p><b>Strg+Z / Y</b> Rückgängig / Wiederholen<br><b>Strg+D</b> Duplizieren · <b>Entf</b> Löschen<br><b>Strg+S</b> als .erm-Datei sichern</p><small>Die lokale Arbeitskopie ist browserabhängig. Sichere Projekte zusätzlich über „Speichern“. Beim Löschen eines Rechtecks oder einer Raute werden zugehörige Attribute mit entfernt.</small>');
+      modal('Hilfe & Tastenkürzel', glossaryHtml() + '<p><b>Rechtsklick</b> oder <b>Umschalt+F10</b> öffnet passende Aktionen. <b>Strg+A</b> wählt alles aus.</p><p><b>Verschieben</b> · Attribute folgen ihrem Rechteck oder ihrer Raute. Halte Alt beim Ziehen für freie Bewegung ohne automatisch mitgenommene Attribute. Bei aktivem Raster helfen blaue Linien beim Ausrichten.</p><p><b>Pfeiltasten</b> verschieben die Auswahl um eine Einheit, mit Umschalt um zehn. Alt bewegt nur die markierten Elemente.</p><p>Fahre über eine Raute oder wähle sie aus und tippe auf ⓘ. Jede Zeile hebt die Kardinalität am Ziel hervor. Esc schließt die Erklärung.</p><p><b>E</b> Entitätstyp · <b>B</b> Beziehung · <b>A</b> Attribut · <b>P</b> Primärschlüssel</p><p>„Entitätstyp“ wählen und auf freie Stellen klicken. Esc beendet das Werkzeug. „Beziehung“ wählen, zwei Rechtecke anklicken und beide Fragen beantworten. Für eine rekursive Beziehung zweimal dasselbe Rechteck wählen und die Rollen benennen. Ein Klick auf „Attribut“ ordnet es dem markierten Rechteck oder der Raute zu. Doppelklick zum Umbenennen.</p><p><b>V</b> Verbinden. Wähle nacheinander zwei Elemente. Bei zwei Rechtecken entsteht eine Raute. Klicke eine Kardinalität an, um sie zu ändern. Eine Linie anklicken, um sie zu trennen.</p><p><b>Umschalt + Klick</b> oder Rahmen ziehen für Mehrfachauswahl. <b>Leertaste + Ziehen</b> verschiebt die Ansicht. <b>L</b> ordnet das Modell automatisch an. Mausrad zoomt, <b>F</b> passt ein. <b>Esc</b> beendet das Werkzeug.</p><p><b>Strg+Z / Y</b> Rückgängig / Wiederholen<br><b>Strg+D</b> Duplizieren · <b>Entf</b> Löschen<br><b>Strg+S</b> als .erm-Datei sichern</p><small>Die lokale Arbeitskopie ist browserabhängig. Sichere Projekte zusätzlich über „Speichern“. Beim Löschen eines Rechtecks oder einer Raute werden zugehörige Attribute mit entfernt.</small>');
       break;
   }
 }
@@ -2135,8 +2308,9 @@ function roleDialog(a, r) {
   const f = $('form');
   f.oninput = () => {
     const [u, v] = [f.elements.r1, f.elements.r2];
-    v.setCustomValidity(!v.value.trim() || !u.value.trim() || u.value.trim().toLowerCase() === v.value.trim().toLowerCase() ? 'Bitte zwei verschiedene Rollen eintragen.' : '');
+    v.setCustomValidity(!distinctRoles([u.value,v.value]) ? 'Bitte zwei verschiedene Rollen eintragen.' : '');
   };
+  f.oninput();
 }
 function guide(a, b, existing = null, where = null, roles = null) {
   if (!a || !b) return note('Bitte beide Enden verbinden.');
@@ -2926,6 +3100,7 @@ function drawDance(c, sprite, t) {
 // main.js
 const sprite = initToolbar();
 bindTips();
+bindTerms();
 bindEvents();
 bindContextMenu();
 bindDance(sprite);
