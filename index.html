@@ -65,13 +65,42 @@ dialog:has(.aboutErnstl){width:min(545px,95vw);padding:20px}
 #voiceOptions small{margin-left:auto;font-weight:400}
 @media(max-width:820px){header button span.hide{display:none}}
 @media(max-width:360px){#actions button{padding:4px}header .brand{gap:2px}}
+#relPin{position:absolute;z-index:3;border-radius:50%;width:32px;height:32px;background:#2258cc;color:white;padding:0;box-shadow:0 2px 6px #18396535}
+#relPin[hidden],#relTip[hidden]{display:none}
+#relTip{position:fixed;z-index:20;background:white;border:1px solid #b8cbeb;border-radius:17px;padding:12px;width:min(342px,calc(100vw - 16px));max-height:calc(100dvh - 16px);box-shadow:0 8px 32px #142c532b;color:#152e52;overflow-wrap:anywhere;line-height:1.35}
+#relTip:before{content:'';position:absolute;width:14px;height:14px;background:white;border:solid #b8cbeb;border-width:0 1px 1px 0;pointer-events:none}
+#relTip[data-side=up]:before{bottom:-8px;left:var(--tailX);transform:rotate(45deg)}
+#relTip[data-side=down]:before{top:-8px;left:var(--tailX);transform:rotate(225deg)}
+#relTip[data-side=right]:before{left:-8px;top:var(--tailY);transform:rotate(135deg)}
+#relTip[data-side=left]:before{right:-8px;top:var(--tailY);transform:rotate(-45deg)}
+.tipHead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.tipHead strong{display:block;font-size:17px}
+.tipHead .face{width:78px}
+.tipHead small{color:#59708f;font-weight:600}
+#closeTip{margin-left:auto;align-self:flex-start;border:0;font-size:22px;padding:2px 8px;color:#405675}
+#relTip .reading{border:1px solid transparent;display:block;width:100%;text-align:left;padding:7px 9px;white-space:normal;line-height:1.35;font-size:14px;font-weight:400;background:#f3f7fd;margin:5px 0;color:#1b3659}
+.reading span:first-child{display:block;color:#1757b9;font-size:13px;font-weight:650;margin-bottom:3px}
+.reading em{display:inline-block;background:#dce9ff;min-width:20px;text-align:center;border-radius:6px;font-style:normal}
+.reading b{color:#0a665a}
+#relTip .reading:is(:hover,:focus-visible){background:#e2f7f0;border-color:#0a947b}
+.quip{text-align:center;color:#09695e;font-weight:600;font-size:13px;padding:5px 0 1px}
+#paper.teaching>g> :not(.lit):not(.wire){opacity:.25}
+#paper.teaching .lit .shape{stroke:#087464;stroke-width:3.6}
+#paper.teaching path.lit{stroke:#128778;stroke-width:3.5}
+#paper.teaching path.goal{stroke:#245fe5;stroke-width:5}
+#paper .lit circle{fill:#c4f6e5;stroke:#0b8d78}
+#paper .goal circle{fill:#174fbf;stroke:#174fbf;stroke-width:5}
+#paper .goal text{fill:white}
+#tipsOption{display:flex;flex-direction:row;align-items:center;gap:10px;font-size:14px;cursor:pointer}
+#tipsOption input{flex:none;width:18px;height:18px;accent-color:#245fe5}
+
 </style>
 <body><header><div class="brand"><span id="ernstlLogo" class="face" aria-hidden="true"></span><span>ERnstl</span></div><i class="sep optional"></i><span class="subtitle optional">ER-Modelle erstellen und prüfen (SIM)</span><div class="grow"></div><div id="actions" class="row"></div></header>
 <main><aside id="tools"><h2>Werkzeuge</h2><h3>Elemente</h3><div id="palette" class="stack"></div><hr><div class="desc stack"><h3>Kardinalitäten</h3><div class="legend"><b>1 : 1</b> Eins zu eins</div><div class="legend"><b>1 : n</b> Eins zu viele</div><div class="legend"><b>n : m</b> Viele zu viele</div></div><div class="grow"></div><div class="stack sidefoot" id="extras"></div></aside>
-<section id="space"><div id="empty" hidden><span class="welcome face" role="img" aria-label="ERnstl mit Trachtenhut und Lederhose"></span><h2>Wen bringen wir heute zusammen?</h2><p>Klicke auf eine freie Stelle, um den ersten<br>Entitätstyp anzulegen.</p></div><svg id="paper" class="dots" tabindex="0" aria-label="Zeichenfläche für ER-Modelle"></svg><div id="bar" class="floating"></div><div id="mode" class="floating"></div><div id="zoom" class="floating"></div><div id="note" role="status"></div></section>
+<section id="space"><div id="empty" hidden><span class="welcome face" role="img" aria-label="ERnstl mit Trachtenhut und Lederhose"></span><h2>Wen bringen wir heute zusammen?</h2><p>Klicke auf eine freie Stelle, um den ersten<br>Entitätstyp anzulegen.</p></div><svg id="paper" class="dots" tabindex="0" aria-label="Zeichenfläche für ER-Modelle"></svg><button hidden id="relPin" title="Beziehung erklären" aria-label="Beziehung erklären"></button><div id="bar" class="floating"></div><div id="mode" class="floating"></div><div id="zoom" class="floating"></div><div id="note" role="status"></div></section>
 <aside class="right" id="right"><div class="spread"><h2 id="rightHeading">Eigenschaften</h2><button class="flat compact" data-do="panel">×</button></div><div id="ins" class="stack"></div></aside></main>
 <footer><div id="stats" class="row"></div><div class="grow"></div><span id="saved"></span><button id="check" data-do="check"></button></footer>
-<dialog id="dlg"><form id="form" class="stack"></form></dialog><input type="file" id="file" accept=".erm,.json" hidden>
+<div hidden id="relTip" role="region" aria-label="Beziehung in beiden Richtungen"></div><dialog id="dlg"><form id="form" class="stack"></form></dialog><input type="file" id="file" accept=".erm,.json" hidden>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),paper=$('paper'),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -261,18 +290,202 @@ function artwork(m,bw,edit=false,hideCard=false,hideKey=false){
  const b=by(id,m);if(!b)return;
  const a1=edgePoint(n,b),a2=edgePoint(b,n);
  const q=self(n)?loop(n,b,i):null;
- if(q)labels+='<g pointer-events="none" transform="translate('+q.x+' '+q.y+')"><rect x="'+(-q.width/2)+'" y="-12" width="'+q.width+'" height="24" rx="4" fill="'+(edit?'#f8fafd':'white')+'"/><text text-anchor="middle" y="5" font-size="16" font-weight="600" fill="'+ink+'">'+esc(q.name)+'</text></g>';
+ if(q)labels+='<g '+(edit?'data-link="'+n.id+'" data-end="'+i+'" ':'')+'pointer-events="none" transform="translate('+q.x+' '+q.y+')"><rect x="'+(-q.width/2)+'" y="-12" width="'+q.width+'" height="24" rx="4" fill="'+(edit?'#f8fafd':'white')+'"/><text text-anchor="middle" y="5" font-size="16" font-weight="600" fill="'+ink+'">'+esc(q.name)+'</text></g>';
  const path=q?q.path:'M'+a1.x+' '+a1.y+'L'+a2.x+' '+a2.y;
- lines+='<path d="'+path+'" stroke="'+stroke+'" stroke-width="1.9" fill="none"/>';
+ lines+='<path '+(edit?'data-link="'+n.id+'" data-end="'+i+'" ':'')+'d="'+path+'" stroke="'+stroke+'" stroke-width="1.9" fill="none"/>';
  if(edit)lines+='<path class="wire" fill="none" data-wire="'+n.id+'" data-index="'+i+'" d="'+path+'" stroke="transparent" stroke-width="10" opacity=".35"><title>Verbindung auswählen</title></path>';
  if(n.t==='R'&&!hideCard){
  const {x:lx,y:ly}=positions.get(n.id+':'+i);
- labels+='<g transform="translate('+lx+' '+ly+')" '+(edit?'data-card="'+n.id+'" style="cursor:pointer"':'')+'><circle r="13" fill="'+(edit?'#f8fafd':'white')+'"/><text font-weight="650" font-size="20" text-anchor="middle" y="6" fill="'+ink+'">'+cardOf(n).split(':')[i]+'</text></g>'
+ labels+='<g transform="translate('+lx+' '+ly+')" '+(edit?'data-end="'+i+'" data-card="'+n.id+'" style="cursor:pointer"':'')+'><circle r="13" fill="'+(edit?'#f8fafd':'white')+'"/><text font-weight="650" font-size="20" text-anchor="middle" y="6" fill="'+ink+'">'+cardOf(n).split(':')[i]+'</text></g>'
  }
  })
  }
  return '<g font-family="Segoe UI, Arial, sans-serif">'+lines+nodes+labels+'</g>'
 }
+// First sentence reads from ends[0] to ends[1]. Brackets contain the two possible maxima.
+const readings={
+'Klasse|hat|Schüler':[
+'Eine Klasse kann [höchstens einen Schüler|mehrere Schüler] haben.',
+'Ein Schüler kann [höchstens einer Klasse|mehreren Klassen] angehören.',
+'A Klass kann [höchstens oan Schüla|mehrere Schüla] ham.',
+'A Schüla kann [höchstens zu oana Klass|zu mehreren Klassn] g’hörn.'],
+'Lehrer|leitet|Klasse':[
+'Ein Lehrer kann [höchstens eine Klasse|mehrere Klassen] leiten.',
+'Eine Klasse kann von [höchstens einem Lehrer|mehreren Lehrern] geleitet werden.',
+'A Lehrer kann [höchstens oa Klass|mehrere Klassn] leitn.',
+'A Klass kann [höchstens oan Klassenleiter|mehrere Klassenleiter] ham.'],
+'Lehrer|unterrichtet|Fach':[
+'Ein Lehrer kann [höchstens ein Fach|mehrere Fächer] unterrichten.',
+'Ein Fach kann von [höchstens einem Lehrer|mehreren Lehrern] unterrichtet werden.',
+'A Lehrer kann [höchstens oa Fach|mehrere Fächer] unterrichtn.',
+'A Fach kann von [höchstens oam Lehrer|mehreren Lehrern] unterrichtet werdn.'],
+'Schüler|erhält|Note':[
+'Ein Schüler kann [höchstens eine Note|mehrere Noten] erhalten.',
+'Eine Note kann [höchstens einem Schüler|mehreren Schülern] zugeordnet sein.',
+'A Schüla kann [höchstens oa Notn|mehrere Notn] kriagn.',
+'A Notn kann [höchstens zu oam Schüla|zu mehreren Schülan] g’hörn.'],
+'Lehrer|vergibt|Note':[
+'Ein Lehrer kann [höchstens eine Note|mehrere Noten] vergeben.',
+'Eine Note kann von [höchstens einem Lehrer|mehreren Lehrern] vergeben werden.',
+'A Lehrer kann [höchstens oa Notn|mehrere Notn] vergebn.',
+'A Notn kann von [höchstens oam Lehrer|mehreren Lehrern] vergeben werdn.'],
+'Note|gehört zu|Fach':[
+'Eine Note kann [höchstens einem Fach|mehreren Fächern] zugeordnet sein.',
+'Einem Fach [kann höchstens eine Note|können mehrere Noten] zugeordnet sein.',
+'A Notn kann [höchstens zu oam Fach|zu mehreren Fächern] g’hörn.',
+'Zu oam Fach [kann höchstens oa Notn|könna mehrere Notn] g’hörn.'],
+'Mitarbeiter|arbeitet in|Abteilung':[
+'Ein Mitarbeiter kann in [höchstens einer Abteilung|mehreren Abteilungen] arbeiten.',
+'In einer Abteilung [kann höchstens ein Mitarbeiter|können mehrere Mitarbeiter] arbeiten.',
+'A Mitarbeiter kann in [höchstens oana Abteilung|mehreren Abteilungen] arbeitn.',
+'In oana Abteilung [kann höchstens oana|könna mehrere Mitarbeiter] arbeitn.'],
+'Mitarbeiter|leitet|Abteilung':[
+'Ein Mitarbeiter kann [höchstens eine Abteilung|mehrere Abteilungen] leiten.',
+'Eine Abteilung kann von [höchstens einem Mitarbeiter|mehreren Mitarbeitern] geleitet werden.',
+'A Mitarbeiter kann [höchstens oa Abteilung|mehrere Abteilungen] leitn.',
+'A Abteilung kann von [höchstens oam Mitarbeiter|mehreren Mitarbeitern] gleitet werdn.'],
+'Abteilung|betreut|Projekt':[
+'Eine Abteilung kann [höchstens ein Projekt|mehrere Projekte] betreuen.',
+'Ein Projekt kann von [höchstens einer Abteilung|mehreren Abteilungen] betreut werden.',
+'A Abteilung kann [höchstens oa Projekt|mehrere Projekte] betreun.',
+'A Projekt kann von [höchstens oana Abteilung|mehreren Abteilungen] betreut werdn.'],
+'Mitarbeiter|bearbeitet|Projekt':[
+'Ein Mitarbeiter kann [höchstens ein Projekt|mehrere Projekte] bearbeiten.',
+'Ein Projekt kann von [höchstens einem Mitarbeiter|mehreren Mitarbeitern] bearbeitet werden.',
+'A Mitarbeiter kann an [höchstens oam Projekt|mehreren Projekten] arbeitn.',
+'An oam Projekt [kann höchstens oana|könna mehrere Mitarbeiter] arbeitn.'],
+'Mitarbeiter|führt|Mitarbeiter|Führungskraft|Teammitglied':[
+'Eine Führungskraft kann [höchstens ein Teammitglied|mehrere Teammitglieder] führen.',
+'Ein Teammitglied kann [höchstens einer Führungskraft|mehreren Führungskräften] unterstellt sein.',
+'A Führungskraft kann [höchstens oa Teammitglied|mehrere Teammitglieder] führn.',
+'A Teammitglied kann [höchstens oa Führungskraft|mehrere Führungskräfte] ham.'],
+'Lieferant|liefert|Lieferschein':[
+'Ein Lieferant kann [höchstens einen Lieferschein|mehrere Lieferscheine] ausstellen.',
+'Ein Lieferschein kann [höchstens einem Lieferanten|mehreren Lieferanten] zugeordnet sein.',
+'A Lieferant kann [höchstens oan Lieferschein|mehrere Lieferscheine] ausstelln.',
+'A Lieferschein kann [höchstens zu oam Lieferanten|zu mehreren Lieferanten] g’hörn.'],
+'Lieferant|hat|Status':[
+'Ein Lieferant kann [höchstens einen Status|mehrere Statuswerte] haben.',
+'Denselben Status [kann höchstens ein Lieferant|können mehrere Lieferanten] haben.',
+'A Lieferant kann [höchstens oan Status|mehrere Statuswerte] ham.',
+'Denselbn Status [kann höchstens oa Lieferant|könna mehrere Lieferanten] ham.'],
+'Lieferant|besitzt|Zertifikat':[
+'Ein Lieferant kann [höchstens ein Zertifikat|mehrere Zertifikate] besitzen.',
+'Ein Zertifikat kann [höchstens einem Lieferanten|mehreren Lieferanten] zugeordnet sein.',
+'A Lieferant kann [höchstens oa Zertifikat|mehrere Zertifikate] ham.',
+'A Zertifikat kann [höchstens zu oam Lieferanten|zu mehreren Lieferanten] g’hörn.'],
+'Lieferschein|enthält|Artikel':[
+'Ein Lieferschein kann [höchstens einen Artikel|mehrere Artikel] enthalten.',
+'Ein Artikel kann auf [höchstens einem Lieferschein|mehreren Lieferscheinen] stehen.',
+'A Lieferschein kann [höchstens oan Artikel|mehrere Artikel] enthaltn.',
+'A Artikel kann auf [höchstens oam Lieferschein|mehreren Lieferscheinen] stehn.']
+};
+const tip=$('relTip'),helpPin=$('relPin'),tipKey='ernstl.relationTips';
+let tipsEnabled=true,activeRel='',pendingRel='',showTimer,hideTimer,pinned=false;
+try{tipsEnabled=localStorage.getItem(tipKey)!=='off'}catch{}
+function dismissTip(){
+ clearTimeout(showTimer);clearTimeout(hideTimer);pendingRel='';
+ if(activeRel){
+ paper.classList.remove('teaching');
+ paper.querySelectorAll('.lit,.goal').forEach(el=>el.classList.remove('lit','goal'));
+ activeRel='';tip.hidden=true;pinned=false
+ }
+}
+function relationShape(id){return paper.querySelector('[data-id="'+id+'"]')}
+function syncPin(){
+ helpPin.hidden=true;
+ const n=one();
+ if(!tipsEnabled||n?.t!=='R'||drag||mode!=='select')return;
+ const r=relationShape(n.id)?.getBoundingClientRect(),area=paper.getBoundingClientRect();
+ if(!r||r.right<area.left||r.left>area.right||r.bottom<area.top||r.top>area.bottom)return;
+ helpPin.style.left=Math.max(2,Math.min(area.width-36,r.right-area.left-16))+'px';
+ helpPin.style.top=Math.max(2,Math.min(area.height-36,r.top-area.top-9))+'px';
+ helpPin.hidden=false
+}
+function highlightEnd(idx){
+ paper.querySelectorAll('.goal').forEach(e=>e.classList.remove('goal'));
+ if(idx!=null)paper.querySelectorAll('[data-card="'+activeRel+'"][data-end="'+idx+'"],[data-link="'+activeRel+'"][data-end="'+idx+'"]').forEach(e=>e.classList.add('goal'))
+}
+function readingTexts(n){
+ const nodes=n.ends.map(id=>by(id)),rec=self(n),op=voice==='opf';
+ if(!nodes.every(Boolean)||!cards.includes(n.card)||rec&&(!n.roles?.every(r=>r.trim())||n.roles[0]===n.roles[1]))return null;
+ const names=rec?n.roles:nodes.map(o=>o.name),parts=[nodes[0].name,n.name,nodes[1].name,...(rec?names:[])];
+ const template=parts.some(t=>t.includes('|'))?null:readings[parts.join('|')];
+ const codes=n.card.split(':');
+ const rows=[0,1].map(i=>{
+ const j=1-i,oneOnly=codes[j]==='1',a=esc(names[i]),b=esc(names[j]);
+ let line;
+ if(template)line=template[i+(op?2:0)].replace(/\[([^|]+)\|([^\]]+)\]/,(_,single,many)=>'<b>'+(oneOnly?single:many)+'</b>');
+ else{
+ const noun=rec?'in der Rolle':'vom Typ';
+ line=op?'Zu oana Entität '+noun+' „'+a+'“ '+(oneOnly?'<b>passt höchstens oa Entität</b>':'<b>passn mehrere Entitäten</b>')+' '+noun+' „'+b+'“.':
+ 'Eine Entität '+noun+' „'+a+'“ kann mit <b>'+(oneOnly?'höchstens einer Entität':'mehreren Entitäten')+'</b> '+noun+' „'+b+'“ verbunden sein.';
+ }
+ return '<button type="button" class="reading" data-goal="'+j+'"><span>'+a+' → '+b+' <em>'+codes[j]+'</em></span><span>'+line+'</span></button>'
+ });
+ return rows.join('')
+}
+function showTip(id,lock=false){
+ dismissTip();
+ const n=by(id),el=relationShape(id);
+ if(!tipsEnabled||!el||n?.t!=='R'||drag||$('dlg').open||mode!=='select')return;
+ const rows=readingTexts(n),op=voice==='opf';
+ const quip=op?{'1:1':'Höchstens oans auf jeder Seitn!','1:n':'Oans zu vui. Platz macha!','n:1':'Vui zu oam. Rückts zamm!','n:m':'Vui mit vui! Da brauch i an Sitzplan.'}:
+ {'1:1':'Höchstens eins auf jeder Seite!','1:n':'Eins zu vielen. Platz da!','n:1':'Viele zu einem. Rückt zusammen!','n:m':'Viele mit vielen! Ich brauche einen Sitzplan.'};
+ activeRel=id;pinned=lock;
+ tip.innerHTML='<div class="tipHead"><span class="face '+(rows?(self(n)?'wink':'teach'):'think')+'" aria-hidden="true"></span><div><small>ERnstl erklärt’s</small><strong>'+esc(n.name)+(rows?' · '+n.card:'')+'</strong></div><button type="button" aria-label="Erklärung schließen" id="closeTip">×</button></div>'+
+ (rows?rows+'<div class="quip">'+quip[n.card]+'</div>':'<p>'+(op?'Da fehlt no wos! ':'Hier fehlt noch etwas! ')+'Prüfe beide Enden, die Kardinalität und bei einer Rekursion die Rollen.</p>');
+ tip.hidden=false;tip.style.overflow='visible';tip.scrollTop=0;if(tip.scrollHeight>tip.clientHeight+1)tip.style.overflow='auto';
+ paper.classList.add('teaching');
+ for(const k of [id,...n.ends])if(k)relationShape(k)?.classList.add('lit');
+ paper.querySelectorAll('[data-link="'+id+'"],[data-card="'+id+'"]').forEach(e=>e.classList.add('lit'));
+ const r=el.getBoundingClientRect(),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2,w=tip.offsetWidth,h=tip.offsetHeight;
+ const clamp=(v,max)=>Math.max(8,Math.min(max-8,v));
+ const candidates=[[cx-w/2,r.top-h-10,'up'],[cx-w/2,r.bottom+10,'down'],[r.right+10,cy-h/2,'right'],[r.left-w-10,cy-h/2,'left']];
+ for(const y of [cy-h+25,cy-25,8,innerHeight-h-8])candidates.push([r.right+10,y,'right'],[r.left-w-10,y,'left']);
+ for(const x of [cx-w+25,cx-25,8,innerWidth-w-8])candidates.push([x,r.top-h-10,'up'],[x,r.bottom+10,'down']);
+ const obstacles=[r,...[...paper.querySelectorAll("[data-card].lit"),...paper.querySelectorAll('g[data-link].lit'),...paper.querySelectorAll('.node.lit:not([data-id="'+id+'"])')].map(t=>t.getBoundingClientRect())];
+ if(self(n))for(const b of obstacles.slice(3,5)){for(const y of [b.top-h-8,b.bottom+8])candidates.push([cx-w/2,y,y<cy?'up':'down'])}
+ const ranked=candidates.map(([x,y,d],idx)=>{
+ const l=clamp(x,innerWidth-w),t=clamp(y,innerHeight-h);
+ let cost=idx*3+Math.abs(x-l)+Math.abs(y-t)+Math.max(l-cx,cx-l-w,0)+Math.max(t-cy,cy-t-h,0);
+ obstacles.forEach((b,j)=>{cost+=Math.max(0,Math.min(l+w,b.right)-Math.max(l,b.left))*Math.max(0,Math.min(t+h,b.bottom)-Math.max(t,b.top))*(j?(j<=2?120:1):1000)});
+ return {l,t,d,cost}
+ }).sort((a,b)=>a.cost-b.cost);
+ const {l,t,d}=ranked[0];tip.style.left=l+'px';tip.style.top=t+'px';tip.dataset.side=d;
+ tip.style.setProperty('--tailX',clamp(cx-l-8,w-16)+'px');tip.style.setProperty('--tailY',clamp(cy-t-8,h-16)+'px');
+ $('closeTip').onclick=dismissTip;
+ for(const row of tip.querySelectorAll('.reading')){
+ row.onpointerenter=row.onfocus=row.onclick=()=>highlightEnd(row.dataset.goal);
+ row.onpointerleave=row.onblur=()=>highlightEnd(null);
+ }
+}
+function leaveTip(){
+ clearTimeout(showTimer);pendingRel='';
+ if(!pinned&&!tip.hidden){clearTimeout(hideTimer);hideTimer=setTimeout(dismissTip,370)}
+}
+paper.addEventListener('pointerover',e=>{
+ if(e.pointerType==='touch'||e.buttons||!tipsEnabled||drag||mode!=='select'||pinned||space)return;
+ const id=e.target.closest('.node')?.dataset.id;
+ if(!id||by(id)?.t!=='R')return;
+ if(id===activeRel){clearTimeout(hideTimer);return}
+ if(id===pendingRel)return;
+ dismissTip();pendingRel=id;showTimer=setTimeout(()=>showTip(id),500)
+});
+paper.addEventListener('pointerout',e=>{
+ const item=e.target.closest('.node');
+ if(item&&!item.contains(e.relatedTarget)&&(item.dataset.id===activeRel||item.dataset.id===pendingRel))leaveTip()
+});
+tip.onpointerenter=()=>clearTimeout(hideTimer);
+tip.onpointerleave=e=>{if(e.pointerType!=='touch')leaveTip()};
+tip.onfocusin=()=>{clearTimeout(hideTimer)};
+helpPin.onclick=()=>{if(activeRel&&pinned)dismissTip();else if(one())showTip(one().id,true)};
+document.addEventListener('pointerdown',e=>{if(!tip.contains(e.target)&&!helpPin.contains(e.target))dismissTip()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&activeRel){dismissTip();e.stopImmediatePropagation()}},true);
+window.addEventListener('blur',dismissTip);
+
+
+helpPin.innerHTML=icon('info');
 const voiceKey='ernstl.commentLanguage';
 let voice='opf';
 try{if(localStorage.getItem(voiceKey)==='de')voice='de'}catch{}
@@ -302,10 +515,11 @@ function voiceSettings(){
  '<label><input type="radio" name="voice" value="opf">Oberpfälzisch<small>Standard</small></label>'+
  '<label><input type="radio" name="voice" value="de">Hochdeutsch</label></fieldset>'+
  '<div class="coach"><span class="face wink" aria-hidden="true"></span><div id="voiceSample" aria-live="polite"></div></div>'+
- '<small>Die Auswahl gilt für Begrüßungen und Kommentare. Fachliche Erklärungen bleiben auf Hochdeutsch. Die Auswahl wird in diesem Browser gespeichert.</small>','Übernehmen',f=>{
- voice=f.voice==='de'?'de':'opf';
+ '<label id="tipsOption"><input type="checkbox" name="tips" '+(tipsEnabled?'checked':'')+'>Beziehungen beim Überfahren erklären</label><small>Halte die Maus kurz über eine Raute. Auf dem Tablet tippst du die Raute und dann das ⓘ an. Die Pfeile zeigen beide Leserichtungen.</small>'+
+ '<small>Die Sprachwahl gilt für Begrüßungen, Kommentare und Sprechblasen. Fachliche Erklärungen bleiben auf Hochdeutsch. Die Auswahl wird in diesem Browser gespeichert.</small>','Übernehmen',f=>{
+ voice=f.voice==='de'?'de':'opf';tipsEnabled=!!f.tips;syncPin();inspector();
  if(!doc.nodes.length)greet(true);
- try{localStorage.setItem(voiceKey,voice);note('Sprache gespeichert.')}
+ try{localStorage.setItem(voiceKey,voice);localStorage.setItem(tipKey,tipsEnabled?'on':'off');note('Einstellungen gespeichert.')}
  catch{note('Speichern im Browser blockiert. Die Auswahl gilt nur bis zum Neuladen.',6000)}
  });
  const options=$('form').elements.voice;
@@ -348,13 +562,14 @@ function greet(keep=false){
  home.querySelector('h2').textContent=voice==='de'?standard.greet[i]||standard.greet[0]:text;
 }
 function draw(){
+ dismissTip();
  if(doc.nodes.length)delete $('empty').dataset.greeted;
  else if(!$('empty').dataset.greeted){greet();$('empty').dataset.greeted='yes'}
  $('empty').hidden=doc.nodes.length>0||!['select','E'].includes(mode);
  
  const w=paper.clientWidth,h=paper.clientHeight;
  paper.setAttribute('viewBox',[cx-w/zoom/2,cy-h/zoom/2,w/zoom,h/zoom].join(' '));
- paper.innerHTML=artwork(doc,mono,true);
+ paper.innerHTML=artwork(doc,mono,true);syncPin();
  let step=20*zoom;while(step<12)step*=2;
  paper.style.backgroundSize=step+'px '+step+'px';paper.style.backgroundPosition=(w/2-cx*zoom-step/2)+'px '+(h/2-cy*zoom-step/2)+'px';
  paper.classList.toggle('dots',grid);$('percent').textContent=Math.round(zoom*100)+' %';
@@ -389,7 +604,7 @@ function inspector(){
  html+='<hr><h4>Kardinalität</h4><div class="cards">'+buttons(n.card,'card:')+'</div>';
  n.ends.forEach((v,i)=>html+='<label class="row"><b>'+cardOf(n).split(':')[i]+'</b><select id="end'+i+'">'+options(v)+'</select></label>');
  if(self(n)&&n.roles)html+='<p class="muted">'+esc(n.roles[0])+' · '+cardOf(n)+' · '+esc(n.roles[1])+'</p>';
- if(self(n))html+=btn('roles','edit','Rollen ändern','Rollen ändern','link');if(n.ends.every(Boolean))html+=btn('guide','help','Kardinalität bestimmen','Geführt bestimmen','link');
+ if(tipsEnabled)html+=btn('explainRelation','info','Beziehung erklären','Beziehung erklären','link');if(self(n))html+=btn('roles','edit','Rollen ändern','Rollen ändern','link');if(n.ends.every(Boolean))html+=btn('guide','help','Kardinalität bestimmen','Geführt bestimmen','link');
  if(n.ends.every(Boolean)&&cards.includes(n.card)){
  const [a,b]=self(n)?(n.roles||['Rolle 1','Rolle 2']).map(esc):n.ends.map(id=>esc(by(id).name)),[u,v]=cardOf(n).split(':');
  const read=(x,y,k)=>'<p>Je „'+x+'“ '+(k==='1'?'höchstens eine':'mehrere')+' Zuordnung'+(k==='1'?'':'en')+' zu „'+y+'“ möglich.</p>';
@@ -583,6 +798,7 @@ function setMode(k){mode=k;origin='';note(k==='link'?'Erstes Element wählen, da
 function pick(id){sel=id?[id]:[];render()}
 function rename(){const n=one();if(n)modal('Bezeichnung ändern','<input required maxlength="80" name="label" value="'+esc(n.name)+'">','Übernehmen',f=>change(()=>n.name=f.label.trim()||n.name))}
 function modal(title,content,ok,fn){
+ dismissTip();
  const d=$('dlg'),f=$('form');f.oninput=null;if(d.open)d.close();d.classList.remove('guide');
  f.innerHTML='<div class="spread"><h2>'+title+'</h2>'+btn('close','close','Schließen','','flat')+'</div>'+content+(ok?'<div class="row end">'+btn('close',null,'Abbrechen','Abbrechen')+'<button class="primary">'+ok+'</button></div>':'');
  f.onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(f));d.close();fn?.(o)};d.showModal();const field=f.querySelector('input:not([type=checkbox]):not([type=radio]),textarea');if(field){field.focus();field.select()}
@@ -651,10 +867,10 @@ function exportBox(sheet){
  image(m,f)
  })
 }
-const builtIns=[{"version":1,"name":"Universität","nodes":[{"id":"s","name":"Studenten","x":170,"y":150,"t":"E"},{"id":"p","name":"Professoren","x":785,"y":150,"t":"E"},{"id":"v","name":"Vorlesungen","x":460,"y":550,"t":"E"},{"id":"h","name":"hören","x":220,"y":365,"card":"n:m","ends":["s","v"],"t":"R"},{"id":"l","name":"lesen","x":805,"y":325,"card":"1:n","ends":["p","v"],"t":"R"},{"id":"r","name":"voraussetzen","x":870,"y":550,"card":"n:m","ends":["v","v"],"t":"R","roles":["Vorgänger","Nachfolger"]},{"id":"a0","t":"A","owner":"s","name":"MatrNr","x":70,"y":40,"pk":true},{"id":"a1","t":"A","owner":"s","name":"Name","x":260,"y":40,"pk":false},{"id":"a2","t":"A","owner":"p","name":"PersNr","x":710,"y":40,"pk":true},{"id":"a3","t":"A","owner":"p","name":"Name","x":880,"y":40,"pk":false},{"id":"a4","t":"A","owner":"v","name":"VorlNr","x":140,"y":640,"pk":true},{"id":"a5","t":"A","owner":"v","name":"Titel","x":275,"y":735,"pk":false},{"id":"a6","t":"A","owner":"v","name":"SWS","x":410,"y":760,"pk":false}]},{"version":1,"name":"Unternehmen","nodes":[{"id":"m","name":"Mitarbeiter","x":430,"y":330,"t":"E"},{"id":"a","name":"Abteilung","x":1090,"y":330,"t":"E"},{"id":"p","name":"Projekt","x":760,"y":685,"t":"E"},{"id":"w","name":"arbeitet in","x":760,"y":330,"card":"n:1","ends":["m","a"],"t":"R"},{"id":"l","name":"leitet","x":760,"y":155,"card":"1:1","ends":["m","a"],"t":"R"},{"id":"b","name":"betreut","x":1010,"y":550,"card":"1:n","ends":["a","p"],"t":"R"},{"id":"j","name":"bearbeitet","x":350,"y":560,"card":"n:m","ends":["m","p"],"t":"R"},{"id":"v","name":"führt","x":60,"y":330,"card":"1:n","ends":["m","m"],"t":"R","roles":["Führungskraft","Teammitglied"]},{"id":"a0","t":"A","owner":"m","name":"PersNr","x":415,"y":135,"pk":true},{"id":"a1","t":"A","owner":"m","name":"Name","x":560,"y":135,"pk":false},{"id":"a2","t":"A","owner":"a","name":"AbtNr","x":1060,"y":125,"pk":true},{"id":"a3","t":"A","owner":"a","name":"Name","x":1230,"y":125,"pk":false},{"id":"a4","t":"A","owner":"p","name":"ProjektNr","x":655,"y":820,"pk":true},{"id":"a5","t":"A","owner":"p","name":"Name","x":860,"y":820,"pk":false},{"id":"a6","t":"A","owner":"l","name":"Seit","x":760,"y":35,"pk":false},{"id":"a7","t":"A","owner":"j","name":"Stunden","x":140,"y":660,"pk":false}]}];
+const builtIns=[{"version":1,"name":"Schule","nodes":[{"id":"kl","t":"E","name":"Klasse","x":360,"y":240},{"id":"kl0","t":"A","name":"KlassenID","x":236,"y":72,"owner":"kl","pk":true},{"id":"kl1","t":"A","name":"Bezeichnung","x":484,"y":72,"owner":"kl","pk":false},{"id":"le","t":"E","name":"Lehrer","x":1020,"y":240},{"id":"le0","t":"A","name":"LehrerID","x":735,"y":72,"owner":"le","pk":true},{"id":"le1","t":"A","name":"Vorname","x":925,"y":72,"owner":"le","pk":false},{"id":"le2","t":"A","name":"Nachname","x":1115,"y":72,"owner":"le","pk":false},{"id":"le3","t":"A","name":"Kürzel","x":1305,"y":72,"owner":"le","pk":false},{"id":"sc","t":"E","name":"Schüler","x":360,"y":650},{"id":"sc0","t":"A","name":"SchülerID","x":94,"y":818,"owner":"sc","pk":true},{"id":"sc1","t":"A","name":"Vorname","x":253,"y":818,"owner":"sc","pk":false},{"id":"sc2","t":"A","name":"Nachname","x":418,"y":818,"owner":"sc","pk":false},{"id":"sc3","t":"A","name":"Geburtsdatum","x":613,"y":818,"owner":"sc","pk":false},{"id":"no","t":"E","name":"Note","x":1020,"y":650},{"id":"no0","t":"A","name":"NoteID","x":817,"y":818,"owner":"no","pk":true},{"id":"no1","t":"A","name":"Datum","x":956,"y":818,"owner":"no","pk":false},{"id":"no2","t":"A","name":"Notenwert","x":1109,"y":818,"owner":"no","pk":false},{"id":"no3","t":"A","name":"Art","x":1247,"y":818,"owner":"no","pk":false},{"id":"fa","t":"E","name":"Fach","x":1550,"y":650},{"id":"fa0","t":"A","name":"FachID","x":1392,"y":818,"owner":"fa","pk":true},{"id":"fa1","t":"A","name":"Bezeichnung","x":1556,"y":818,"owner":"fa","pk":false},{"id":"fa2","t":"A","name":"Kürzel","x":1719,"y":818,"owner":"fa","pk":false},{"id":"leitung","t":"R","name":"leitet","x":690,"y":240,"ends":["le","kl"],"card":"1:n"},{"id":"klasse","t":"R","name":"hat","x":360,"y":445,"ends":["kl","sc"],"card":"1:n"},{"id":"unterricht","t":"R","name":"unterrichtet","x":1550,"y":240,"ends":["le","fa"],"card":"n:m"},{"id":"vergabe","t":"R","name":"vergibt","x":1020,"y":445,"ends":["le","no"],"card":"1:n"},{"id":"erhalt","t":"R","name":"erhält","x":690,"y":650,"ends":["sc","no"],"card":"1:n"},{"id":"fach","t":"R","name":"gehört zu","x":1285,"y":650,"ends":["no","fa"],"card":"n:1"}]},{"version":1,"name":"Unternehmen","nodes":[{"id":"m","name":"Mitarbeiter","x":430,"y":330,"t":"E"},{"id":"a","name":"Abteilung","x":1090,"y":330,"t":"E"},{"id":"p","name":"Projekt","x":760,"y":685,"t":"E"},{"id":"w","name":"arbeitet in","x":760,"y":330,"card":"n:1","ends":["m","a"],"t":"R"},{"id":"l","name":"leitet","x":760,"y":155,"card":"1:1","ends":["m","a"],"t":"R"},{"id":"b","name":"betreut","x":1010,"y":550,"card":"1:n","ends":["a","p"],"t":"R"},{"id":"j","name":"bearbeitet","x":350,"y":560,"card":"n:m","ends":["m","p"],"t":"R"},{"id":"v","name":"führt","x":60,"y":330,"card":"1:n","ends":["m","m"],"t":"R","roles":["Führungskraft","Teammitglied"]},{"id":"a0","t":"A","owner":"m","name":"PersNr","x":415,"y":135,"pk":true},{"id":"a1","t":"A","owner":"m","name":"Name","x":560,"y":135,"pk":false},{"id":"a2","t":"A","owner":"a","name":"AbtNr","x":1060,"y":125,"pk":true},{"id":"a3","t":"A","owner":"a","name":"Name","x":1230,"y":125,"pk":false},{"id":"a4","t":"A","owner":"p","name":"ProjektNr","x":655,"y":820,"pk":true},{"id":"a5","t":"A","owner":"p","name":"Name","x":860,"y":820,"pk":false},{"id":"a6","t":"A","owner":"l","name":"Seit","x":760,"y":35,"pk":false},{"id":"a7","t":"A","owner":"j","name":"Stunden","x":140,"y":660,"pk":false}]}];
 const getExample=i=>i===2?demo():structuredClone(builtIns[i]);
 function samplesDialog(){
- const descriptions=['Studierende und Vorlesungen mit rekursiven Voraussetzungen','Abteilungen und Projekte mit Mitarbeiterführung','Lieferanten und Zertifikate mit Beziehungsattributen'];
+ const descriptions=['Schüler, Klassen, Lehrer und Fächer mit individueller Notenvergabe','Abteilungen und Projekte mit Mitarbeiterführung','Lieferanten und Zertifikate mit Beziehungsattributen'];
  const tiles=descriptions.map((desc,i)=>{
   const m=getExample(i),b=box(m);
   return btn('sample:'+i,null,m.name,'<svg aria-hidden="true" viewBox="'+[b.x-8,b.y-8,b.w+16,b.h+16].join(' ')+'">'+artwork(m,false)+'</svg><span><strong>'+esc(m.name)+'</strong><small>'+desc+'</small></span>','example')
@@ -719,21 +935,22 @@ function handle(a){
  case 'del':del(sel);break;
  case 'makeR':case 'A':case 'K':case 'R':case 'E':chooseTool(k==='makeR'?'R':k);break;
  case 'check':showCheck();break;
+ case 'explainRelation':if(n?.t==='R')showTip(n.id,true);break;
  case 'settings':voiceSettings();break;
  case 'info':modal('Über ERnstl',`
  <div class="aboutErnstl">
  <div class="coach"><span class="face wink" aria-hidden="true"></span><div><strong>ER-Modelle erstellen und prüfen (SIM)</strong>
- <span class="release">Version 1.2 · Dezember 2026</span>
+ <span class="release">Version 1.3 · Dezember 2026</span>
  Mit KI-Unterstützung entwickelt.</div></div>
  <p>ERnstl hilft dir, Entitätstypen, Attribute und Beziehungen zu modellieren. Die Modellprüfung erkennt formale Auffälligkeiten. Ob dein Modell zur Aufgabe passt, entscheidest du.</p>
  <details open><summary>Speichern und Datenschutz</summary>
- <p>Deine Modelle bleiben im Browser. ERnstl lädt sie nicht auf einen Server hoch. Wenn der Browser es erlaubt, sichert er den letzten Bearbeitungsstand lokal und merkt sich die Begrüßung für diesen Tab. Deine Sprachwahl speichert ERnstl im Browserprofil, bis du sie änderst oder die Website-Daten löschst.</p>
+ <p>Deine Modelle bleiben im Browser. ERnstl lädt sie nicht auf einen Server hoch. Wenn der Browser es erlaubt, sichert er den letzten Bearbeitungsstand lokal und merkt sich die Begrüßung für diesen Tab. Deine Einstellungen speichert ERnstl im Browserprofil, bis du sie änderst oder die Website-Daten löschst.</p>
  <p>Am Schul-PC kann die nächste Person im selben Browserprofil den letzten Stand eventuell wieder öffnen. Verwende erfundene Daten und sichere deine Arbeit über <b>Speichern</b> als <b>.erm</b>-Datei.</p>
  <p>Beim Aufruf über GitHub Pages speichert GitHub die IP-Adresse für Sicherheitszwecke. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener noreferrer">Hinweise von GitHub</a></p></details>
  <details><summary>Projekt und Kontakt</summary><p>Projektkonto auf GitHub · <a href="https://github.com/simmerl-tools" target="_blank" rel="noopener noreferrer">simmerl-tools</a></p><p><a href="https://github.com/simmerl-tools/ernstl" target="_blank" rel="noopener noreferrer">Quellcode und Projektseite</a></p></details>
  <details><summary>Nutzung und Lizenz</summary><p>Du kannst ERnstl ohne Anmeldung im Browser verwenden. Für den Quellcode ist bisher keine gesonderte Lizenz angegeben.</p></details>
  </div>`);break;
- case 'help':modal('Hilfe & Tastenkürzel','<p><b>E</b> Entitätstyp · <b>B</b> Beziehung · <b>A</b> Attribut · <b>P</b> Primärschlüssel</p><p>„Entitätstyp“ wählen und auf freie Stellen klicken. Esc beendet das Werkzeug. „Beziehung“ wählen, zwei Rechtecke anklicken und beide Fragen beantworten. Für eine rekursive Beziehung zweimal dasselbe Rechteck wählen und die Rollen benennen. Ein Klick auf „Attribut“ ordnet es dem markierten Rechteck oder der Raute zu. Doppelklick zum Umbenennen.</p><p><b>V</b> Verbinden. Wähle nacheinander zwei Elemente. Bei zwei Rechtecken entsteht eine Raute. Klicke eine Kardinalität an, um sie zu ändern. Eine Linie anklicken, um sie zu trennen.</p><p><b>Umschalt + Klick</b> oder Rahmen ziehen für Mehrfachauswahl. <b>Leertaste + Ziehen</b> verschiebt die Ansicht. <b>L</b> ordnet das Modell automatisch an. Mausrad zoomt, <b>F</b> passt ein. <b>Esc</b> beendet das Werkzeug.</p><p><b>Strg+Z / Y</b> Rückgängig / Wiederholen<br><b>Strg+D</b> Duplizieren · <b>Entf</b> Löschen<br><b>Strg+S</b> als .erm-Datei sichern</p><small>Die lokale Arbeitskopie ist browserabhängig. Sichere Projekte zusätzlich über „Speichern“. Beim Löschen eines Rechtecks oder einer Raute werden zugehörige Attribute mit entfernt.</small>');break;
+ case 'help':modal('Hilfe & Tastenkürzel','<p>Fahre über eine Raute oder wähle sie aus und tippe auf ⓘ. Jede Zeile hebt die Kardinalität am Ziel hervor. Esc schließt die Erklärung.</p><p><b>E</b> Entitätstyp · <b>B</b> Beziehung · <b>A</b> Attribut · <b>P</b> Primärschlüssel</p><p>„Entitätstyp“ wählen und auf freie Stellen klicken. Esc beendet das Werkzeug. „Beziehung“ wählen, zwei Rechtecke anklicken und beide Fragen beantworten. Für eine rekursive Beziehung zweimal dasselbe Rechteck wählen und die Rollen benennen. Ein Klick auf „Attribut“ ordnet es dem markierten Rechteck oder der Raute zu. Doppelklick zum Umbenennen.</p><p><b>V</b> Verbinden. Wähle nacheinander zwei Elemente. Bei zwei Rechtecken entsteht eine Raute. Klicke eine Kardinalität an, um sie zu ändern. Eine Linie anklicken, um sie zu trennen.</p><p><b>Umschalt + Klick</b> oder Rahmen ziehen für Mehrfachauswahl. <b>Leertaste + Ziehen</b> verschiebt die Ansicht. <b>L</b> ordnet das Modell automatisch an. Mausrad zoomt, <b>F</b> passt ein. <b>Esc</b> beendet das Werkzeug.</p><p><b>Strg+Z / Y</b> Rückgängig / Wiederholen<br><b>Strg+D</b> Duplizieren · <b>Entf</b> Löschen<br><b>Strg+S</b> als .erm-Datei sichern</p><small>Die lokale Arbeitskopie ist browserabhängig. Sichere Projekte zusätzlich über „Speichern“. Beim Löschen eines Rechtecks oder einer Raute werden zugehörige Attribute mit entfernt.</small>');break;
  }
 }
 function roleDialog(a,r){
